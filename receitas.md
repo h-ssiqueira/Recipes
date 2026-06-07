@@ -2,6 +2,9 @@
 - [Salgadas](#salgadas)
     - [Ovos Assados](#ovos-assados)
     - [Omelete Assados](#omelete-assado)
+    - [Lanche de Forno de Calabresa](#lanche-de-forno-de-calabresa)
+    - [Calzone de Pizza](#calzone-de-pizza)
+    - [Pizza Sem Farinha](#pizza-sem-farinha)
 - [Doces](#doces)
     - [Brownie](#brownie)
 
@@ -32,6 +35,60 @@
 - Bate, coloca muçarela
 - Coloca numa forma untada
 - Leva ao forno
+
+## Lanche de Forno de Calabresa
+### Ingredientes
+- 6 pães brioche
+- 350g de calabresa ralada
+- 200g de muçarela ralada
+- 1 pote de requeijão
+- 6 fatias de muçarela
+- Maionese
+- Cheiro verde a gosto
+- Temperos: páprica, orégano, sal
+- Opcional: manteiga
+
+### Preparo
+- Misturar calabresa ralada com a muçarela ralada
+- Adicionar cheiro verde e requeijão
+- Adicionar os temperos e misturar
+- Cortar os pães ao meio e adicionar maionese
+- Colocar a massa com uma fatia de muçarela
+- Optional: pincelar o pão com manteiga
+- Levar ao forno a 200°C por 20 min
+
+## Calzone de Pizza
+### Ingredientes
+- Carne moída
+- Molho de tomate
+- Queijo muçarela
+- Orégano
+- Calabresa
+- Parmesão ralado
+- Temperos a gosto
+
+### Preparo
+- Temperar a carne moída e misturar
+- Abrir a carne moída numa forma
+- Adicionar os recheios: molho de tomate, queijo muçarela, orégano e calabresa
+- Fechar dobrando ao meio
+- Empanar com parmesão ralado
+- Levar ao forno
+
+## Pizza Sem Farinha
+### Ingredientes
+- 450g peito de frango moído
+- 2 ovos
+- 60g de queijo ralado
+- Sal e orégano a gosto
+- Recheios (a gosto): molho de tomate, queijo parmesão, tomate, cebola, manjericão
+
+### Preparo
+- Misturar tudo numa forma
+- Abrir em uma forma untada
+- Levar ao forno a 200°C por 20 min
+- Rechear com molho de tomate, queijo parmesão, tomates, cebola e manjericão
+- Volte para o forno por mais 5 min
 
 # Doces
 
