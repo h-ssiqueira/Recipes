@@ -1,4 +1,7 @@
 # Recipes
+
+**English** · [Português (BR)](README.pt-BR.md)
+
 ![Flutter](https://img.shields.io/badge/flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
 ![GitHub Pages](https://img.shields.io/badge/github%20pages-222222?style=for-the-badge&logo=githubpages&logoColor=white)
@@ -11,6 +14,9 @@ A collection of dish recipes, published as a static Flutter web site.
 
 ## Live site
 https://h-ssiqueira.github.io/Recipes/
+
+## Languages
+The site is available in English and Portuguese (Brazil). Use the language icon in the top bar to switch. The site starts in your browser's language when it is supported, and in English otherwise.
 
 ## Executing
 Requirements: [Flutter SDK](https://docs.flutter.dev/get-started/install) (stable channel).
@@ -43,6 +49,8 @@ flutter build web --release --base-href "/Recipes/"
 .claude/skills/   Claude Code skill for creating and testing pages
 .github/          CI and deployment workflow
 lib/              App code
+lib/l10n/         All user-facing text, in English and Portuguese
+lib/pages/        One file per screen
 test/             Widget tests
 web/              Web entry page and manifest
 ```
