@@ -5,7 +5,7 @@ description: Create, validate, and test the Flutter web pages of the Recipes sit
 
 # Recipes Flutter Pages
 
-A Flutter web app with dish recipes, published as a static site.
+A Flutter web app with dish recipes, published as a static site in English and Brazilian Portuguese (pt-BR).
 
 - Live URL: https://h-ssiqueira.github.io/Recipes/
 - Deploys run from `master` through `.github/workflows/deploy.yml`.
@@ -14,6 +14,7 @@ A Flutter web app with dish recipes, published as a static site.
 ## Ground rules
 
 - The site is static. There is no server, and no secrets in client code.
+- Every user-facing text exists in English and Portuguese. Keep it in `lib/l10n/app_strings.dart`, never inside widgets.
 - Keep Flutter's default hash URLs (`/Recipes/#/recipe`). Do not call `usePathUrlStrategy()` unless the deep-link 404 problem has been handled.
 - The release base href is `/Recipes/`. If the repo is renamed, update the workflow and this file together.
 - Never commit `build/` or `.dart_tool/`. `.gitignore` already excludes them.
@@ -24,8 +25,9 @@ A Flutter web app with dish recipes, published as a static site.
 1. Confirm you are not on `master` (`git branch --show-current`).
 2. Run `flutter pub get`.
 3. Put each screen in `lib/pages/<name>_page.dart`, with one public widget per file. Keep `lib/main.dart` as the entry point.
-4. Ask before adding a routing package. Any routing must work with hash URLs.
-5. Give every new page a widget test in `test/`.
+4. Add every new text to `AppStrings` with both an `en` and a `pt` value. Write Portuguese in Brazilian Portuguese.
+5. Ask before adding a routing package. Any routing must work with hash URLs.
+6. Give every new page a widget test in `test/`.
 
 ## Validate (run before every commit)
 
@@ -43,6 +45,7 @@ flutter test
 ```
 
 - Each page needs at least one widget test that pumps it and checks its key text.
+- Test the page in both languages when it shows text. Switch with the language menu, or pump `RecipesApp` with a `Locale`.
 - When navigation exists, test moving between pages.
 
 ## Build and check the Pages artifact
@@ -61,7 +64,7 @@ cp -r build/web/. /tmp/pages-test/Recipes/
 python3 -m http.server 8080 --directory /tmp/pages-test
 ```
 
-Open http://localhost:8080/Recipes/ and confirm that the page renders and the browser console shows no errors. The first load downloads several MB, so wait a few seconds before judging.
+Open http://localhost:8080/Recipes/ and confirm that the page renders and the browser console shows no errors. The first load downloads several MB, so wait a few seconds before judging. Check the page in both languages.
 
 ## Pull request and deploy
 
@@ -78,6 +81,7 @@ Open http://localhost:8080/Recipes/ and confirm that the page renders and the br
 | Reloading a sub-URL returns 404 | Path URL strategy is in use | Switch back to hash URLs |
 | CI fails at format check | Code is not formatted | Run `dart format .` and commit |
 | CI fails at analyze | Lint issues | Fix the code. Do not silence lints |
+| Text appears in only one language | A string was added to one language only, or hardcoded | Add it to `AppStrings` with both values |
 | Deploy job skipped | Branch is not `master`, or the run is a PR | Deploys only run from `master` |
 | Deploy step fails with a Pages error | Pages source is not GitHub Actions | Settings → Pages → Source → GitHub Actions |
 
@@ -87,6 +91,8 @@ Open http://localhost:8080/Recipes/ and confirm that the page renders and the br
 - [ ] Tests pass
 - [ ] Base href check passes
 - [ ] Every new page has a test
+- [ ] Every new user-facing text has an English and a Portuguese value
+- [ ] README changes are made in both `README.md` and `README.pt-BR.md`
 - [ ] No secrets or API keys in code or assets
 - [ ] No files over 50 MB (GitHub warns above that size and blocks above 100 MB)
 - [ ] No build output committed
