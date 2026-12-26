@@ -1,0 +1,43 @@
+{
+  "id": "omelete-assado",
+  "category": "savory",
+  "design": "cards",
+  "translations": {
+    "en": {
+      "name": "Baked Omelette",
+      "ingredients": [
+        "3 eggs",
+        "1 spoon of requeijão (Brazilian cream cheese)",
+        "Chopped tomato",
+        "Parsley and chives",
+        "Salt",
+        "Chopped onion",
+        "Mozzarella",
+        "Butter"
+      ],
+      "steps": [
+        "Beat the eggs and add the mozzarella",
+        "Pour into a greased baking dish",
+        "Bake in the oven"
+      ]
+    },
+    "pt": {
+      "name": "Omelete Assado",
+      "ingredients": [
+        "3 ovos",
+        "1 colher de requeijão",
+        "Tomate picado",
+        "Salsinha & cebolinha",
+        "Sal",
+        "Cebola picada",
+        "Muçarela",
+        "Manteiga"
+      ],
+      "steps": [
+        "Bate, coloca muçarela",
+        "Coloca numa forma untada",
+        "Leva ao forno"
+      ]
+    }
+  }
+}
