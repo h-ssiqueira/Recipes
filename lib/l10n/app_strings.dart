@@ -12,6 +12,7 @@ class AppStrings {
     required this.languageMenu,
     required this.languageEnglish,
     required this.languagePortuguese,
+    required this.themeTooltip,
     required this.savory,
     required this.sweet,
     required this.ingredients,
@@ -26,6 +27,7 @@ class AppStrings {
   final String languageMenu;
   final String languageEnglish;
   final String languagePortuguese;
+  final String themeTooltip;
   final String savory;
   final String sweet;
   final String ingredients;
@@ -40,6 +42,7 @@ class AppStrings {
     languageMenu: 'Language',
     languageEnglish: 'English',
     languagePortuguese: 'Português',
+    themeTooltip: 'Light or dark mode',
     savory: 'Savory',
     sweet: 'Sweet',
     ingredients: 'Ingredients',
@@ -55,6 +58,7 @@ class AppStrings {
     languageMenu: 'Idioma',
     languageEnglish: 'English',
     languagePortuguese: 'Português',
+    themeTooltip: 'Modo claro ou escuro',
     savory: 'Salgadas',
     sweet: 'Doces',
     ingredients: 'Ingredientes',
