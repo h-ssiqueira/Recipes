@@ -21,6 +21,11 @@ class AppStrings {
     required this.noRecipes,
     required this.loadError,
     required this.recipeNotFound,
+    required this.servingsUnit,
+    required this.minutesUnit,
+    required this.difficultyEasy,
+    required this.difficultyMedium,
+    required this.difficultyHard,
   });
 
   final String appTitle;
@@ -36,6 +41,11 @@ class AppStrings {
   final String noRecipes;
   final String loadError;
   final String recipeNotFound;
+  final String servingsUnit;
+  final String minutesUnit;
+  final String difficultyEasy;
+  final String difficultyMedium;
+  final String difficultyHard;
 
   static const en = AppStrings(
     appTitle: 'Recipes',
@@ -51,6 +61,11 @@ class AppStrings {
     noRecipes: 'No recipes yet',
     loadError: 'Could not load the recipes',
     recipeNotFound: 'Recipe not found',
+    servingsUnit: 'servings',
+    minutesUnit: 'min',
+    difficultyEasy: 'Easy',
+    difficultyMedium: 'Medium',
+    difficultyHard: 'Hard',
   );
 
   static const pt = AppStrings(
@@ -67,6 +82,11 @@ class AppStrings {
     noRecipes: 'Nenhuma receita ainda',
     loadError: 'Não foi possível carregar as receitas',
     recipeNotFound: 'Receita não encontrada',
+    servingsUnit: 'porções',
+    minutesUnit: 'min',
+    difficultyEasy: 'Fácil',
+    difficultyMedium: 'Médio',
+    difficultyHard: 'Difícil',
   );
 
   /// The strings for the language of [context], falling back to English.
@@ -80,5 +100,17 @@ class AppStrings {
   /// The label for a recipe category, such as "Savory" or "Salgadas".
   String categoryLabel(RecipeCategory category) {
     return category == RecipeCategory.sweet ? sweet : savory;
+  }
+
+  /// The label for a difficulty level, such as "Easy" or "Fácil".
+  String difficultyLabel(RecipeDifficulty difficulty) {
+    switch (difficulty) {
+      case RecipeDifficulty.easy:
+        return difficultyEasy;
+      case RecipeDifficulty.medium:
+        return difficultyMedium;
+      case RecipeDifficulty.hard:
+        return difficultyHard;
+    }
   }
 }
