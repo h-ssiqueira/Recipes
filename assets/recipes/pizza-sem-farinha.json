@@ -2,6 +2,10 @@
   "id": "pizza-sem-farinha",
   "category": "savory",
   "design": "magazine",
+  "servings": 4,
+  "estimatedMinutes": 40,
+  "difficulty": "medium",
+  "image": null,
   "translations": {
     "en": {
       "name": "Flourless Chicken Pizza",
