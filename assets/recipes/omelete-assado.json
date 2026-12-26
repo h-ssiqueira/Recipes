@@ -2,6 +2,10 @@
   "id": "omelete-assado",
   "category": "savory",
   "design": "cards",
+  "servings": 2,
+  "estimatedMinutes": 25,
+  "difficulty": "easy",
+  "image": null,
   "translations": {
     "en": {
       "name": "Baked Omelette",
