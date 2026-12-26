@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_strings.dart';
 import '../models/recipe.dart';
+import '../widgets/recipe_meta_row.dart';
+import '../widgets/recipe_picture.dart';
 
 /// A cookbook page: a picture panel on top, the title and ingredients on a
 /// tinted sidebar, and numbered directions beside them. Stacks when narrow.
@@ -44,11 +46,11 @@ class CookbookRecipeDesign extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Container(
+            RecipePicture(
+              recipe: recipe,
               height: 200,
-              color: palette.picture,
-              alignment: Alignment.center,
-              child: Icon(Icons.restaurant, size: 72, color: palette.muted),
+              placeholderColor: palette.picture,
+              iconColor: palette.muted,
             ),
             LayoutBuilder(
               builder: (context, constraints) {
@@ -94,6 +96,8 @@ class CookbookRecipeDesign extends StatelessWidget {
               color: palette.ink,
             ),
           ),
+          const SizedBox(height: 12),
+          RecipeMetaRow(recipe: recipe, color: palette.ink),
           const SizedBox(height: 12),
           Divider(color: palette.ink),
           const SizedBox(height: 16),
