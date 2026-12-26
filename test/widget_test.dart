@@ -1,9 +1,14 @@
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:recipes/data/recipe_repository.dart';
+import 'package:recipes/designs/cookbook_recipe_design.dart';
+import 'package:recipes/designs/spread_recipe_design.dart';
 import 'package:recipes/l10n/app_strings.dart';
 import 'package:recipes/main.dart';
+import 'package:recipes/pages/recipe_page.dart';
 
 /// Reads the bundled assets straight from the project folder.
 Future<String> _readProjectFile(String key) async {
@@ -34,7 +39,7 @@ void main() {
     expect(find.text('Ovos Assados'), findsOneWidget);
   });
 
-  testWidgets('opens a recipe in its own design', (tester) async {
+  testWidgets('opens a recipe', (tester) async {
     await tester.pumpWidget(const RecipesApp(loadAsset: _readProjectFile));
     await tester.pumpAndSettle();
 
@@ -43,5 +48,48 @@ void main() {
 
     expect(find.text('3 tablespoons tomato sauce'), findsOneWidget);
     expect(find.text(AppStrings.en.noSteps), findsOneWidget);
+  });
+
+  testWidgets('draws a recipe in dark mode without errors', (tester) async {
+    await tester.pumpWidget(
+      const RecipesApp(
+        loadAsset: _readProjectFile,
+        initialThemeMode: ThemeMode.dark,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Baked Eggs'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('3 tablespoons tomato sauce'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('chooses the cookbook or the spread layout at random', (
+    tester,
+  ) async {
+    final layouts = <Type>{};
+    for (var seed = 0; seed < 20; seed++) {
+      await tester.pumpWidget(
+        MaterialApp(
+          key: ValueKey(seed),
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: RecipePage(
+            id: 'ovos-assados',
+            recipes: RecipeRepository(loadString: _readProjectFile).loadAll(),
+            onThemeSelected: (_) {},
+            random: Random(seed),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      layouts.add(
+        find.byType(CookbookRecipeDesign).evaluate().isNotEmpty
+            ? CookbookRecipeDesign
+            : SpreadRecipeDesign,
+      );
+    }
+    expect(layouts, {CookbookRecipeDesign, SpreadRecipeDesign});
   });
 }
