@@ -2,6 +2,10 @@
   "id": "bolo-de-colher",
   "category": "sweet",
   "design": "neo",
+  "servings": 8,
+  "estimatedMinutes": 60,
+  "difficulty": "medium",
+  "image": null,
   "translations": {
     "en": {
       "name": "Spoon Cake (Bolo de Colher)",
