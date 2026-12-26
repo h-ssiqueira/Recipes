@@ -3,16 +3,18 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/app_strings.dart';
 import '../models/recipe.dart';
 
-/// Lists the recipes, grouped by category, with the language menu.
+/// Lists the recipes, grouped by category, with the theme and language menus.
 class HomePage extends StatelessWidget {
   const HomePage({
     super.key,
     required this.recipes,
     required this.onLanguageSelected,
+    required this.onThemeSelected,
   });
 
   final Future<List<Recipe>> recipes;
   final ValueChanged<Locale> onLanguageSelected;
+  final ValueChanged<ThemeMode> onThemeSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +23,7 @@ class HomePage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(strings.appTitle),
-        actions: [_languageMenu(strings)],
+        actions: [_themeButton(context, strings), _languageMenu(strings)],
       ),
       body: FutureBuilder<List<Recipe>>(
         future: recipes,
@@ -45,6 +47,17 @@ class HomePage extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+
+  Widget _themeButton(BuildContext context, AppStrings strings) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return IconButton(
+      tooltip: strings.themeTooltip,
+      icon: Icon(dark ? Icons.light_mode : Icons.dark_mode),
+      onPressed: () {
+        onThemeSelected(dark ? ThemeMode.light : ThemeMode.dark);
+      },
     );
   }
 
