@@ -2,6 +2,10 @@
   "id": "calzone-de-pizza",
   "category": "savory",
   "design": "receipt",
+  "servings": 4,
+  "estimatedMinutes": 60,
+  "difficulty": "medium",
+  "image": null,
   "translations": {
     "en": {
       "name": "Pizza Calzone",
