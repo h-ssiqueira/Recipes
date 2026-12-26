@@ -2,6 +2,10 @@
   "id": "brownie",
   "category": "sweet",
   "design": "minimal",
+  "servings": 4,
+  "estimatedMinutes": 15,
+  "difficulty": "easy",
+  "image": null,
   "translations": {
     "en": {
       "name": "Apple Brownie",
