@@ -1,0 +1,45 @@
+{
+  "id": "mousse-chocolate-tradicional",
+  "category": "sweet",
+  "design": "bento",
+  "translations": {
+    "en": {
+      "name": "Chocolate Mousse (traditional)",
+      "ingredients": [
+        "200 g milk chocolate (or white chocolate)",
+        "2 egg whites, whipped",
+        "1 can of creme de leite",
+        "2 tablespoons sugar",
+        "Butter"
+      ],
+      "steps": [
+        "Whip the egg whites until stiff",
+        "Add the 2 tablespoons of sugar",
+        "Melt the chocolate",
+        "Add the creme de leite",
+        "Mix everything together",
+        "Spoon into small cups",
+        "Refrigerate for 2 hours"
+      ]
+    },
+    "pt": {
+      "name": "Mousse Chocolate (tradicional)",
+      "ingredients": [
+        "200g de chocolate ao leite (ou chocolate branco)",
+        "2 claras em neve",
+        "1 lata de creme de leite",
+        "2 colheres de açúcar",
+        "Manteiga"
+      ],
+      "steps": [
+        "Bate as claras em neve",
+        "Coloca as 2 colheres de açúcar",
+        "Derrete o chocolate",
+        "Junta o creme de leite",
+        "Mistura tudo",
+        "Colocar em copinhos",
+        "Por na geladeira por 2h"
+      ]
+    }
+  }
+}
