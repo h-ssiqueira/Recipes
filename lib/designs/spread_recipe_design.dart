@@ -2,9 +2,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_strings.dart';
 import '../models/recipe.dart';
+import '../widgets/recipe_meta_row.dart';
+import '../widgets/recipe_picture.dart';
 
-/// Two facing pages, like an open cookbook: the title and ingredients on the
-/// left, the numbered steps on a dark page on the right. Stacks when narrow.
+/// Two facing pages, like an open cookbook: the picture, title, and
+/// ingredients on the left, the numbered steps on a dark page on the right.
+/// Stacks when narrow.
 class SpreadRecipeDesign extends StatelessWidget {
   const SpreadRecipeDesign({
     super.key,
@@ -29,7 +32,7 @@ class SpreadRecipeDesign extends StatelessWidget {
 
     final left = _pageBox(
       color: palette.leftPage,
-      child: _ingredientsPage(palette.leftInk, strings),
+      child: _ingredientsPage(palette, strings),
     );
     final right = _pageBox(
       color: palette.rightPage,
@@ -100,10 +103,18 @@ class SpreadRecipeDesign extends StatelessWidget {
     );
   }
 
-  Widget _ingredientsPage(Color ink, AppStrings strings) {
+  Widget _ingredientsPage(_Palette palette, AppStrings strings) {
+    final ink = palette.leftInk;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        RecipePicture(
+          recipe: recipe,
+          height: 180,
+          placeholderColor: palette.picture,
+          iconColor: ink,
+        ),
+        const SizedBox(height: 20),
         Text(
           text.name,
           style: TextStyle(
@@ -114,6 +125,8 @@ class SpreadRecipeDesign extends StatelessWidget {
             color: ink,
           ),
         ),
+        const SizedBox(height: 12),
+        RecipeMetaRow(recipe: recipe, color: ink),
         const SizedBox(height: 20),
         Text(
           strings.ingredients.toUpperCase(),
@@ -194,18 +207,21 @@ class _Palette {
     required this.leftPage,
     required this.leftInk,
     required this.rightPage,
+    required this.picture,
   });
 
   final Color background;
   final Color leftPage;
   final Color leftInk;
   final Color rightPage;
+  final Color picture;
 
   static const light = _Palette(
     background: Color(0xFFE9E6E1),
     leftPage: Color(0xFFFBF8F2),
     leftInk: Color(0xFF2B2118),
     rightPage: Color(0xFF2E2A26),
+    picture: Color(0xFFE9E2D4),
   );
 
   static const dark = _Palette(
@@ -213,6 +229,7 @@ class _Palette {
     leftPage: Color(0xFF1C1C1C),
     leftInk: Color(0xFFF3EBDD),
     rightPage: Color(0xFF2A2622),
+    picture: Color(0xFF262626),
   );
 
   static _Palette of(BuildContext context) {
