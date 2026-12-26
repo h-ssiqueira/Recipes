@@ -2,6 +2,10 @@
   "id": "lanche-de-forno-de-calabresa",
   "category": "savory",
   "design": "night",
+  "servings": 6,
+  "estimatedMinutes": 40,
+  "difficulty": "easy",
+  "image": null,
   "translations": {
     "en": {
       "name": "Calabresa Baked Sandwich",
