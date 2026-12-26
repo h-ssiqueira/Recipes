@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:recipes/models/recipe.dart';
 
@@ -42,5 +43,36 @@ void main() {
   test('each recipe is drawn in a different design', () {
     final designs = _readIndex().map((id) => _readRecipe(id).design).toList();
     expect(designs.toSet().length, designs.length);
+  });
+
+  test('every recipe has servings and an estimated time', () {
+    for (final id in _readIndex()) {
+      final recipe = _readRecipe(id);
+      expect(recipe.servings, greaterThan(0), reason: id);
+      expect(recipe.estimatedMinutes, greaterThan(0), reason: id);
+    }
+  });
+
+  test('every recipe has a name and ingredients in both languages', () {
+    for (final id in _readIndex()) {
+      final recipe = _readRecipe(id);
+      for (final language in const ['en', 'pt']) {
+        final text = recipe.localized(language);
+        expect(text.name, isNotEmpty, reason: '$id ($language)');
+        expect(text.ingredients, isNotEmpty, reason: '$id ($language)');
+      }
+    }
+  });
+
+  test('warns about recipes without steps or pictures', () {
+    for (final id in _readIndex()) {
+      final recipe = _readRecipe(id);
+      if (recipe.localized('en').steps.isEmpty) {
+        debugPrint('WARNING: $id has no steps yet.');
+      }
+      if (recipe.image == null) {
+        debugPrint('WARNING: $id has no picture yet.');
+      }
+    }
   });
 }
