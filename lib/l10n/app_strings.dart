@@ -1,3 +1,7 @@
+import 'package:flutter/widgets.dart';
+
+import '../models/recipe.dart';
+
 /// Every user-facing text in the app, in each supported language.
 ///
 /// Add a field here and give it a value in both [en] and [pt]. The compiler
@@ -5,34 +9,72 @@
 class AppStrings {
   const AppStrings({
     required this.appTitle,
-    required this.setupComplete,
     required this.languageMenu,
     required this.languageEnglish,
     required this.languagePortuguese,
+    required this.savory,
+    required this.sweet,
+    required this.ingredients,
+    required this.steps,
+    required this.noSteps,
+    required this.noRecipes,
+    required this.loadError,
+    required this.recipeNotFound,
   });
 
   final String appTitle;
-  final String setupComplete;
   final String languageMenu;
   final String languageEnglish;
   final String languagePortuguese;
+  final String savory;
+  final String sweet;
+  final String ingredients;
+  final String steps;
+  final String noSteps;
+  final String noRecipes;
+  final String loadError;
+  final String recipeNotFound;
 
   static const en = AppStrings(
     appTitle: 'Recipes',
-    setupComplete: 'Setup complete',
     languageMenu: 'Language',
     languageEnglish: 'English',
     languagePortuguese: 'Português',
+    savory: 'Savory',
+    sweet: 'Sweet',
+    ingredients: 'Ingredients',
+    steps: 'Steps',
+    noSteps: 'Steps not written yet',
+    noRecipes: 'No recipes yet',
+    loadError: 'Could not load the recipes',
+    recipeNotFound: 'Recipe not found',
   );
 
   static const pt = AppStrings(
     appTitle: 'Receitas',
-    setupComplete: 'Configuração concluída',
     languageMenu: 'Idioma',
     languageEnglish: 'English',
     languagePortuguese: 'Português',
+    savory: 'Salgadas',
+    sweet: 'Doces',
+    ingredients: 'Ingredientes',
+    steps: 'Modo de preparo',
+    noSteps: 'Modo de preparo ainda não escrito',
+    noRecipes: 'Nenhuma receita ainda',
+    loadError: 'Não foi possível carregar as receitas',
+    recipeNotFound: 'Receita não encontrada',
   );
 
-  /// Returns the strings for a language code. Unknown codes use English.
+  /// The strings for the language of [context], falling back to English.
+  static AppStrings of(BuildContext context) {
+    return forLanguageCode(Localizations.localeOf(context).languageCode);
+  }
+
+  /// The strings for a language code. Unknown codes use English.
   static AppStrings forLanguageCode(String code) => code == 'pt' ? pt : en;
+
+  /// The label for a recipe category, such as "Savory" or "Salgadas".
+  String categoryLabel(RecipeCategory category) {
+    return category == RecipeCategory.sweet ? sweet : savory;
+  }
 }
