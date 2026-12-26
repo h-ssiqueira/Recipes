@@ -1,0 +1,35 @@
+{
+  "id": "brownie",
+  "category": "sweet",
+  "design": "minimal",
+  "translations": {
+    "en": {
+      "name": "Apple Brownie",
+      "ingredients": [
+        "2 apples",
+        "2 eggs",
+        "2 tablespoons cocoa powder",
+        "Butter"
+      ],
+      "steps": [
+        "Blend everything in the blender",
+        "Pour into a baking dish greased with butter",
+        "Bake for 10 minutes in the air fryer or 3 minutes in the microwave"
+      ]
+    },
+    "pt": {
+      "name": "Brownie",
+      "ingredients": [
+        "2 maçãs",
+        "2 ovos",
+        "2 colheres de sopa de cacau em pó",
+        "Manteiga"
+      ],
+      "steps": [
+        "Bate no liquidificador",
+        "Coloca numa forma untada com manteiga",
+        "Asse por 10 minutos na airfryer ou 3 minutos no microondas"
+      ]
+    }
+  }
+}
