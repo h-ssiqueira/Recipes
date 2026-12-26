@@ -69,6 +69,7 @@ void main() {
   testWidgets('chooses the cookbook or the spread layout at random', (
     tester,
   ) async {
+    const repository = RecipeRepository(loadString: _readProjectFile);
     final layouts = <Type>{};
     for (var seed = 0; seed < 20; seed++) {
       await tester.pumpWidget(
@@ -77,7 +78,7 @@ void main() {
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           home: RecipePage(
             id: 'ovos-assados',
-            recipes: RecipeRepository(loadString: _readProjectFile).loadAll(),
+            recipes: repository.loadAll(),
             onThemeSelected: (_) {},
             random: Random(seed),
           ),
