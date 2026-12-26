@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../designs/bento_recipe_design.dart';
 import '../designs/cards_recipe_design.dart';
@@ -52,7 +52,7 @@ class RecipePage extends StatelessWidget {
 
   Widget _message(String message) {
     return Scaffold(
-      appBar: const AppBar(),
+      appBar: AppBar(),
       body: Center(child: Text(message)),
     );
   }
