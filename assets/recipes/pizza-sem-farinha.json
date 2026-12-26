@@ -1,0 +1,41 @@
+{
+  "id": "pizza-sem-farinha",
+  "category": "savory",
+  "design": "magazine",
+  "translations": {
+    "en": {
+      "name": "Flourless Chicken Pizza",
+      "ingredients": [
+        "450 g ground chicken breast",
+        "2 eggs",
+        "60 g grated cheese",
+        "Salt and oregano to taste",
+        "Toppings to taste: tomato sauce, Parmesan, tomato, onion, basil"
+      ],
+      "steps": [
+        "Mix everything in a baking dish",
+        "Spread it in a greased baking dish",
+        "Bake at 200°C (390°F) for 20 minutes",
+        "Top with tomato sauce, Parmesan, tomatoes, onion and basil",
+        "Return to the oven for 5 more minutes"
+      ]
+    },
+    "pt": {
+      "name": "Pizza Sem Farinha",
+      "ingredients": [
+        "450g peito de frango moído",
+        "2 ovos",
+        "60g de queijo ralado",
+        "Sal e orégano a gosto",
+        "Recheios (a gosto): molho de tomate, queijo parmesão, tomate, cebola, manjericão"
+      ],
+      "steps": [
+        "Misturar tudo numa forma",
+        "Abrir em uma forma untada",
+        "Levar ao forno a 200°C por 20 min",
+        "Rechear com molho de tomate, queijo parmesão, tomates, cebola e manjericão",
+        "Volte para o forno por mais 5 min"
+      ]
+    }
+  }
+}
