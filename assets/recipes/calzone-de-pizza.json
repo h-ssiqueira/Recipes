@@ -1,0 +1,47 @@
+{
+  "id": "calzone-de-pizza",
+  "category": "savory",
+  "design": "receipt",
+  "translations": {
+    "en": {
+      "name": "Pizza Calzone",
+      "ingredients": [
+        "Ground beef",
+        "Tomato sauce",
+        "Mozzarella cheese",
+        "Oregano",
+        "Calabresa sausage",
+        "Grated Parmesan",
+        "Seasoning to taste"
+      ],
+      "steps": [
+        "Season the ground beef and mix",
+        "Spread the ground beef out in a baking dish",
+        "Add the fillings: tomato sauce, mozzarella, oregano and calabresa",
+        "Fold it in half",
+        "Coat with grated Parmesan",
+        "Bake in the oven"
+      ]
+    },
+    "pt": {
+      "name": "Calzone de Pizza",
+      "ingredients": [
+        "Carne moída",
+        "Molho de tomate",
+        "Queijo muçarela",
+        "Orégano",
+        "Calabresa",
+        "Parmesão ralado",
+        "Temperos a gosto"
+      ],
+      "steps": [
+        "Temperar a carne moída e misturar",
+        "Abrir a carne moída numa forma",
+        "Adicionar os recheios: molho de tomate, queijo muçarela, orégano e calabresa",
+        "Fechar dobrando ao meio",
+        "Empanar com parmesão ralado",
+        "Levar ao forno"
+      ]
+    }
+  }
+}

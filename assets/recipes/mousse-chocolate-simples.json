@@ -1,0 +1,23 @@
+{
+  "id": "mousse-chocolate-simples",
+  "category": "sweet",
+  "design": "chalkboard",
+  "translations": {
+    "en": {
+      "name": "Chocolate Mousse (simple)",
+      "ingredients": [
+        "100 g semi-sweet or dark chocolate",
+        "200 ml coconut milk"
+      ],
+      "steps": []
+    },
+    "pt": {
+      "name": "Mousse Chocolate (simples)",
+      "ingredients": [
+        "100g de chocolate meio amargo / amargo",
+        "200 ml de leite de coco"
+      ],
+      "steps": []
+    }
+  }
+}

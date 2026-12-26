@@ -1,0 +1,33 @@
+{
+  "id": "ovos-assados",
+  "category": "savory",
+  "design": "editorial",
+  "translations": {
+    "en": {
+      "name": "Baked Eggs",
+      "ingredients": [
+        "3 tablespoons tomato sauce",
+        "2 eggs",
+        "Salt",
+        "Mozzarella",
+        "Cherry tomatoes",
+        "Oregano",
+        "Olive oil"
+      ],
+      "steps": []
+    },
+    "pt": {
+      "name": "Ovos Assados",
+      "ingredients": [
+        "3 colheres de sopa de molho de tomate",
+        "2 ovos",
+        "Sal",
+        "Muçarela",
+        "Tomate cereja",
+        "Orégano",
+        "Óleo de oliva"
+      ],
+      "steps": []
+    }
+  }
+}

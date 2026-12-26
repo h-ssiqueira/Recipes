@@ -9,7 +9,7 @@ Recipes is a Flutter web app with dish recipes, published as a static site on Gi
 - Live site: https://h-ssiqueira.github.io/Recipes/
 - Default branch: `master`
 - Base href for release builds: `/Recipes/`
-- Current state: setup only. `lib/main.dart` and `lib/pages/home_page.dart` show a placeholder screen. Recipe content and pages come next.
+- Current state: the nine recipes from `receitas.md` (on the `feature/rascunho` branch) are in `assets/recipes/` as JSON. Each recipe is drawn in its own design, so the user can compare the nine designs and keep the best one later.
 
 ## Commands
 
@@ -28,10 +28,14 @@ Before reporting a change as done, run format, analyze, and test. If Flutter is 
 
 ## Structure
 
-- `lib/main.dart`: app entry point, with localization setup. Keep it small.
+- `lib/main.dart`: app entry point, with localization and routes. Keep it small.
+- `lib/models/recipe.dart`: recipe types, and the `RecipeDesign` and `RecipeCategory` enums.
+- `lib/data/recipe_repository.dart`: reads the recipe JSON from `assets/recipes/`.
+- `assets/recipes/`: `index.json` lists the recipe ids in display order. Each recipe is `<id>.json`.
 - `lib/l10n/app_strings.dart`: every user-facing text, with an `en` and a `pt` value.
-- `lib/pages/`: one file per screen, named `<name>_page.dart`.
-- `test/`: widget tests. Every page needs at least one.
+- `lib/pages/`: screens. `home_page.dart` lists the recipes. `recipe_page.dart` finds one recipe and draws it in its design.
+- `lib/designs/`: one file per design (nine in total). Each takes a `Recipe` and its `RecipeText`.
+- `test/`: tests. `recipe_test.dart` checks the recipe files. Every page needs at least one widget test.
 - `web/`: `index.html` and `manifest.json`. `index.html` keeps the `$FLUTTER_BASE_HREF` placeholder, so do not hardcode the base href there.
 - `README.md` (English) and `README.pt-BR.md` (Portuguese): the project README in both languages.
 - `.github/workflows/deploy.yml`: CI for pull requests, and deployment from `master`.
@@ -39,11 +43,15 @@ Before reporting a change as done, run format, analyze, and test. If Flutter is 
 
 ## Rules
 
+- Import Material widgets from `package:material_ui/material_ui.dart`, never from `package:flutter/material.dart`. Since Flutter 3.47 the latter is deprecated, and `flutter analyze --fatal-infos` fails on it. Use `GlobalMaterialLocalizations.delegates` for localization. Do not import `flutter_localizations` alongside it.
 - Every user-facing text must exist in both languages. Add it to `AppStrings` with an English and a Portuguese value. Do not hardcode text in widgets.
+- Every recipe must have `en` and `pt` texts with the same number of ingredients and steps. The tests check this.
+- Each recipe uses its own design. The test "each recipe is drawn in a different design" enforces this. Change or remove that test only after the user has chosen one design.
+- Recipe content belongs to the user. Translate it, but do not invent, add, or remove ingredients or steps without asking. Leave `steps` empty when the preparation is not written yet.
 - Every README change must be made in both `README.md` and `README.pt-BR.md`. Use natural Brazilian Portuguese, not European Portuguese.
 - The site is static. Do not add a backend or server code, and do not put secrets or API keys in client code.
-- Use Flutter's default hash URLs. Do not switch to path URLs (`usePathUrlStrategy`) unless deep-link 404s are handled.
-- Ask before adding a package, a routing library, or a recipe data format. The recipe data format is not decided yet.
+- Use Flutter's default hash URLs. Recipe routes look like `/#/recipes/<id>`. Do not switch to path URLs (`usePathUrlStrategy`) unless deep-link 404s are handled.
+- Ask before adding a package or a routing library.
 - Do not commit `build/` or `.dart_tool/`.
 - Do not silence lints (`// ignore` comments or disabled rules) without asking.
 - Work on a feature branch and open a PR into `master`. Deployment only happens from `master`.
@@ -52,5 +60,5 @@ Before reporting a change as done, run format, analyze, and test. If Flutter is 
 
 ## Documentation
 
-- Update both README files when commands, deployment, or project structure change.
+- Update both README files when commands, deployment, recipes, or project structure change.
 - Keep this file short. Put long procedures in the skill.

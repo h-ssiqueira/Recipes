@@ -1,0 +1,45 @@
+{
+  "id": "bolo-de-colher",
+  "category": "sweet",
+  "design": "neo",
+  "translations": {
+    "en": {
+      "name": "Spoon Cake (Bolo de Colher)",
+      "ingredients": [
+        "10 spoons of sugar",
+        "2 eggs",
+        "Butter or margarine",
+        "10 spoons of flour",
+        "1 glass of milk",
+        "1 spoon of baking powder (fermento royal)"
+      ],
+      "steps": [
+        "Separate the egg yolks from the whites",
+        "Beat the sugar, the yolks and the butter",
+        "Add the flour and the milk and beat",
+        "Then add the whipped egg whites and the baking powder",
+        "Pour into a greased baking dish",
+        "Bake in the oven"
+      ]
+    },
+    "pt": {
+      "name": "Bolo de Colher",
+      "ingredients": [
+        "10 colheres de açúcar",
+        "2 ovos",
+        "Manteiga ou margarina",
+        "10 colheres de farinha",
+        "1 copo de leite",
+        "1 colher de fermento royal"
+      ],
+      "steps": [
+        "Separar gemas da claras",
+        "Bate o açúcar as gemas e a manteiga",
+        "Junta a farinha, o leite e bate",
+        "Depois, coloca as claras em neve e o fermento",
+        "Coloca numa assadeira untada",
+        "Leva ao forno"
+      ]
+    }
+  }
+}
