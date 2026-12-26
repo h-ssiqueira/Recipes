@@ -10,7 +10,7 @@
 ## Descrição
 Uma coleção de receitas de pratos, publicada como um site Flutter estático.
 
-**Status:** as páginas de receitas estão em andamento. Cada receita é exibida com um design próprio, para que os designs possam ser comparados e o melhor seja mantido depois.
+**Status:** as páginas de receitas estão em andamento. Cada vez que uma receita é aberta, ela é exibida em um de dois layouts de livro de receitas, escolhido ao acaso.
 
 ## Site no ar
 https://h-ssiqueira.github.io/Recipes/
@@ -18,10 +18,19 @@ https://h-ssiqueira.github.io/Recipes/
 ## Idiomas
 O site está disponível em inglês e em português (Brasil). Use o ícone de idioma na barra superior para trocar. O site abre no idioma do seu navegador, quando ele é suportado, e em inglês nos demais casos.
 
-## Receitas e designs
-Cada receita tem o seu próprio design de página.
+## Modo claro e escuro
+O site segue a configuração de claro ou escuro do seu dispositivo. Use o ícone de sol/lua na barra superior para trocar. Os dois layouts de receita funcionam nos dois modos.
 
-| Receita | Categoria | Design |
+## Layouts de receita
+Cada vez que uma receita é aberta, ela é exibida em um dos dois layouts, escolhido ao acaso:
+* **Livro de receitas:** um painel com foto no topo, o título e os ingredientes em uma coluna lateral colorida, e o modo de preparo numerado ao lado.
+* **Página dupla:** duas páginas abertas, com o título e os ingredientes na página da esquerda e os passos numa página mais escura à direita.
+
+As receitas ainda não têm fotos, então o layout de livro mostra um espaço reservado.
+
+Os nove designs anteriores continuam em `lib/designs/`. Para exibir cada receita no seu próprio design (o campo `design` do arquivo JSON), defina `randomLayouts` como `false` em `lib/pages/recipe_page.dart`.
+
+| Receita | Categoria | Design (JSON) |
 |---|---|---|
 | Ovos Assados | Salgadas | editorial |
 | Omelete Assado | Salgadas | cards |
@@ -36,10 +45,10 @@ Cada receita tem o seu próprio design de página.
 ### Como adicionar uma receita
 1. Copie um arquivo existente de `assets/recipes/` para `<id>.json`. Use um id em minúsculas, com hífens.
 2. Adicione o id em `assets/recipes/index.json`.
-3. Defina `category` (`savory` para salgadas ou `sweet` para doces) e `design` (`editorial`, `cards`, `night`, `receipt`, `magazine`, `minimal`, `chalkboard`, `bento` ou `neo`). Cada receita precisa de um design que nenhuma outra receita use.
+3. Defina `category` (`savory` para salgadas ou `sweet` para doces) e `design` (`editorial`, `cards`, `night`, `receipt`, `magazine`, `minimal`, `chalkboard`, `bento` ou `neo`). O `design` só é usado quando os layouts aleatórios estão desligados.
 4. Preencha `en` e `pt`. Mantenha o mesmo número de ingredientes e de passos nos dois idiomas. Use `"steps": []` se o modo de preparo ainda não foi escrito.
 
-Execute `flutter test` depois de adicionar uma receita. Os testes verificam os arquivos, as traduções e os designs.
+Execute `flutter test` depois de adicionar uma receita. Os testes verificam os arquivos, as traduções e os layouts.
 
 ## Executando
 Requisitos: [Flutter SDK](https://docs.flutter.dev/get-started/install) (canal stable).
@@ -73,7 +82,7 @@ flutter build web --release --base-href "/Recipes/"
 .github/          Workflow de CI e deploy
 assets/recipes/   Receitas em JSON, um arquivo por receita, e o index.json
 lib/              Código do app
-lib/designs/      Os nove designs das páginas de receita
+lib/designs/      Os layouts de livro e de página dupla, e os nove designs anteriores
 lib/l10n/         Todos os textos visíveis ao usuário, em inglês e português
 lib/models/       Tipos de dados das receitas
 lib/pages/        Um arquivo por tela
