@@ -2,6 +2,10 @@
   "id": "ovos-assados",
   "category": "savory",
   "design": "editorial",
+  "servings": 2,
+  "estimatedMinutes": 15,
+  "difficulty": "easy",
+  "image": null,
   "translations": {
     "en": {
       "name": "Baked Eggs",
