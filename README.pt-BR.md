@@ -24,11 +24,11 @@ O site segue a configuração de claro ou escuro do seu dispositivo. Use o ícon
 ## Layouts de receita
 Cada vez que uma receita é aberta, ela é exibida em um dos dois layouts, escolhido ao acaso:
 * **Livro de receitas:** um painel com foto no topo, o título e os ingredientes em uma coluna lateral colorida, e o modo de preparo numerado ao lado.
-* **Página dupla:** duas páginas abertas, com o título e os ingredientes na página da esquerda e os passos numa página mais escura à direita.
+* **Página dupla:** duas páginas abertas, com a foto, o título e os ingredientes na página da esquerda e os passos numa página mais escura à direita.
 
-As receitas ainda não têm fotos, então o layout de livro mostra um espaço reservado.
+Os dois layouts mostram as porções, o tempo estimado e a dificuldade. Uma receita sem foto mostra um espaço reservado.
 
-Os nove designs anteriores continuam em `lib/designs/`. Para exibir cada receita no seu próprio design (o campo `design` do arquivo JSON), defina `randomLayouts` como `false` em `lib/pages/recipe_page.dart`.
+Os nove designs anteriores continuam em `lib/designs/`. Para exibir cada receita no seu próprio design (o campo `design` do arquivo JSON), defina `randomLayouts` como `false` em `lib/pages/recipe_page.dart`. Esses designs ainda não mostram as porções, o tempo e a dificuldade.
 
 | Receita | Categoria | Design (JSON) |
 |---|---|---|
@@ -42,13 +42,30 @@ Os nove designs anteriores continuam em `lib/designs/`. Para exibir cada receita
 | Mousse Chocolate (tradicional) | Doces | bento |
 | Bolo de Colher | Doces | neo |
 
+### Formato da receita
+Cada receita é um arquivo JSON em `assets/recipes/`:
+
+| Campo | Obrigatório | Valor |
+|---|---|---|
+| `id` | sim | Minúsculas, com hífens, igual ao nome do arquivo |
+| `category` | sim | `savory` (salgadas) ou `sweet` (doces) |
+| `design` | sim | Um dos nove nomes de design |
+| `servings` | sim | Número de porções |
+| `estimatedMinutes` | sim | Tempo total estimado, em minutos |
+| `difficulty` | sim | `easy` (fácil), `medium` (médio) ou `hard` (difícil) |
+| `image` | não | Caminho da foto, como `assets/recipes/brownie.jpg`, ou `null` |
+| `translations` | sim | `en` e `pt`, cada um com `name`, `ingredients` e `steps` |
+
+Os ingredientes são obrigatórios. O modo de preparo deve ser escrito nos dois idiomas. Um modo de preparo ou uma foto que faltam são avisados como alerta, e não como erro.
+
 ### Como adicionar uma receita
 1. Copie um arquivo existente de `assets/recipes/` para `<id>.json`. Use um id em minúsculas, com hífens.
 2. Adicione o id em `assets/recipes/index.json`.
-3. Defina `category` (`savory` para salgadas ou `sweet` para doces) e `design` (`editorial`, `cards`, `night`, `receipt`, `magazine`, `minimal`, `chalkboard`, `bento` ou `neo`). O `design` só é usado quando os layouts aleatórios estão desligados.
+3. Preencha os campos da tabela acima.
 4. Preencha `en` e `pt`. Mantenha o mesmo número de ingredientes e de passos nos dois idiomas. Use `"steps": []` se o modo de preparo ainda não foi escrito.
+5. Para adicionar uma foto, coloque a imagem em `assets/recipes/` e defina `image` com o caminho dela. Mantenha o arquivo com menos de 300 KB.
 
-Execute `flutter test` depois de adicionar uma receita. Os testes verificam os arquivos, as traduções e os layouts.
+Execute `flutter test` depois de adicionar uma receita. Os testes verificam os arquivos, as traduções e os layouts. Os avisos sobre modo de preparo ou foto que faltam aparecem na saída como linhas `WARNING:`.
 
 ## Executando
 Requisitos: [Flutter SDK](https://docs.flutter.dev/get-started/install) (canal stable).
@@ -78,14 +95,15 @@ flutter build web --release --base-href "/Recipes/"
 
 ## Estrutura do projeto
 ```
-.claude/skills/   Skill do Claude Code para criar e testar páginas
+.claude/skills/   Skills do Claude Code para páginas e formato de receita
 .github/          Workflow de CI e deploy
-assets/recipes/   Receitas em JSON, um arquivo por receita, e o index.json
+assets/recipes/   Receitas em JSON, um arquivo por receita, index.json e fotos
 lib/              Código do app
 lib/designs/      Os layouts de livro e de página dupla, e os nove designs anteriores
 lib/l10n/         Todos os textos visíveis ao usuário, em inglês e português
 lib/models/       Tipos de dados das receitas
 lib/pages/        Um arquivo por tela
+lib/widgets/      Partes compartilhadas das páginas de receita (porções, foto)
 test/             Testes
 web/              Página web de entrada e manifesto
 ```
