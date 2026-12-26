@@ -1,6 +1,6 @@
 ---
 name: recipes-flutter-pages
-description: Create, validate, and test the Flutter web pages of the Recipes site published to GitHub Pages. Use when adding or changing a recipe page or screen, when running checks before a commit, when building or testing the web release, or when a Pages deploy fails or shows a blank page.
+description: Create, validate, and test the Flutter web pages of the Recipes site published to GitHub Pages. Use when adding or changing a recipe, a recipe design, or a screen, when running checks before a commit, when building or testing the web release, or when a Pages deploy fails or shows a blank page.
 ---
 
 # Recipes Flutter Pages
@@ -15,19 +15,30 @@ A Flutter web app with dish recipes, published as a static site in English and B
 
 - The site is static. There is no server, and no secrets in client code.
 - Every user-facing text exists in English and Portuguese. Keep it in `lib/l10n/app_strings.dart`, never inside widgets.
-- Keep Flutter's default hash URLs (`/Recipes/#/recipe`). Do not call `usePathUrlStrategy()` unless the deep-link 404 problem has been handled.
+- Recipes are JSON files in `assets/recipes/`, one per recipe, listed in `index.json`. Each recipe has `en` and `pt` texts with the same number of ingredients and steps. The format is described in the README.
+- Each recipe uses its own design (`editorial`, `cards`, `night`, `receipt`, `magazine`, `minimal`, `chalkboard`, `bento`, `neo`). The test "each recipe is drawn in a different design" enforces this until the user chooses one design.
+- Do not invent, add, or remove recipe ingredients or steps. Ask the user first.
+- Keep Flutter's default hash URLs (`/#/recipes/<id>`). Do not call `usePathUrlStrategy()` unless the deep-link 404 problem has been handled.
 - The release base href is `/Recipes/`. If the repo is renamed, update the workflow and this file together.
 - Never commit `build/` or `.dart_tool/`. `.gitignore` already excludes them.
-- The recipe data format is not decided yet. Ask the user before choosing how recipes are stored (Dart code, JSON assets, Markdown), and before adding any package.
+- Ask before adding any package.
 
-## Create a page
+## Add a recipe
 
 1. Confirm you are not on `master` (`git branch --show-current`).
 2. Run `flutter pub get`.
-3. Put each screen in `lib/pages/<name>_page.dart`, with one public widget per file. Keep `lib/main.dart` as the entry point.
-4. Add every new text to `AppStrings` with both an `en` and a `pt` value. Write Portuguese in Brazilian Portuguese.
-5. Ask before adding a routing package. Any routing must work with hash URLs.
-6. Give every new page a widget test in `test/`.
+3. Copy an existing file in `assets/recipes/` to `<id>.json`, then add the id to `index.json`.
+4. Set `category` (`savory` or `sweet`) and a design that no other recipe uses.
+5. Fill in `en` and `pt` with the same number of ingredients and steps.
+6. Run `flutter test`. The recipe tests check the files, the translations, and the designs.
+
+## Add a screen or a design
+
+1. Put each screen in `lib/pages/<name>_page.dart`, with one public widget per file. Keep `lib/main.dart` as the entry point.
+2. Put each recipe design in `lib/designs/<name>_recipe_design.dart`. It takes a `Recipe` and a `RecipeText`. Register the design in `RecipeDesign` (`lib/models/recipe.dart`) and in the switch in `lib/pages/recipe_page.dart`.
+3. Add every new text to `AppStrings` with both an `en` and a `pt` value. Write Portuguese in Brazilian Portuguese.
+4. Ask before adding a routing package. Any routing must work with hash URLs.
+5. Give every new screen a widget test in `test/`.
 
 ## Validate (run before every commit)
 
@@ -44,9 +55,9 @@ Both must exit with code 0. Fix the code. Do not add `// ignore` comments or dis
 flutter test
 ```
 
-- Each page needs at least one widget test that pumps it and checks its key text.
-- Test the page in both languages when it shows text. Switch with the language menu, or pump `RecipesApp` with a `Locale`.
-- When navigation exists, test moving between pages.
+- Each screen needs at least one widget test that pumps it and checks its key text.
+- Test screens in both languages when they show text. Switch with the language menu, or pump `RecipesApp` with a `Locale`.
+- The widget tests load recipes from the project folder through `RecipesApp(loadAsset: ...)`.
 
 ## Build and check the Pages artifact
 
@@ -64,7 +75,7 @@ cp -r build/web/. /tmp/pages-test/Recipes/
 python3 -m http.server 8080 --directory /tmp/pages-test
 ```
 
-Open http://localhost:8080/Recipes/ and confirm that the page renders and the browser console shows no errors. The first load downloads several MB, so wait a few seconds before judging. Check the page in both languages.
+Open http://localhost:8080/Recipes/ and confirm that the list renders, a recipe opens in its design, and the browser console shows no errors. The first load downloads several MB, so wait a few seconds before judging. Check both languages.
 
 ## Pull request and deploy
 
@@ -78,20 +89,22 @@ Open http://localhost:8080/Recipes/ and confirm that the page renders and the br
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Blank page, assets return 404 | Base href does not match the URL path | Rebuild with `--base-href "/Recipes/"` |
+| Recipe missing from the list | Id not in `index.json`, or the JSON is invalid | Fix the index and the JSON, then run `flutter test` |
+| Recipe text in one language only | A text was added to one language only, or hardcoded | Add it to the JSON or `AppStrings` with both values |
 | Reloading a sub-URL returns 404 | Path URL strategy is in use | Switch back to hash URLs |
 | CI fails at format check | Code is not formatted | Run `dart format .` and commit |
 | CI fails at analyze | Lint issues | Fix the code. Do not silence lints |
-| Text appears in only one language | A string was added to one language only, or hardcoded | Add it to `AppStrings` with both values |
 | Deploy job skipped | Branch is not `master`, or the run is a PR | Deploys only run from `master` |
 | Deploy step fails with a Pages error | Pages source is not GitHub Actions | Settings → Pages → Source → GitHub Actions |
 
 ## Checklist before opening a PR
 
 - [ ] Format and analyze pass
-- [ ] Tests pass
+- [ ] Tests pass, including the recipe tests
 - [ ] Base href check passes
-- [ ] Every new page has a test
+- [ ] Every new screen has a test
 - [ ] Every new user-facing text has an English and a Portuguese value
+- [ ] Every new recipe has `en` and `pt` texts with matching counts
 - [ ] README changes are made in both `README.md` and `README.pt-BR.md`
 - [ ] No secrets or API keys in code or assets
 - [ ] No files over 50 MB (GitHub warns above that size and blocks above 100 MB)
