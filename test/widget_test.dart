@@ -39,7 +39,9 @@ void main() {
     expect(find.text('Ovos Assados'), findsOneWidget);
   });
 
-  testWidgets('opens a recipe', (tester) async {
+  testWidgets('opens a recipe with its servings and difficulty', (
+    tester,
+  ) async {
     await tester.pumpWidget(const RecipesApp(loadAsset: _readProjectFile));
     await tester.pumpAndSettle();
 
@@ -48,6 +50,8 @@ void main() {
 
     expect(find.text('3 tablespoons tomato sauce'), findsOneWidget);
     expect(find.text(AppStrings.en.noSteps), findsOneWidget);
+    expect(find.text('2 servings'), findsOneWidget);
+    expect(find.text(AppStrings.en.difficultyEasy), findsOneWidget);
   });
 
   testWidgets('draws a recipe in dark mode without errors', (tester) async {
