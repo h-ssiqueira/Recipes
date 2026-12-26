@@ -12,10 +12,17 @@ void main() {
 }
 
 class RecipesApp extends StatefulWidget {
-  const RecipesApp({super.key, this.loadAsset});
+  const RecipesApp({
+    super.key,
+    this.loadAsset,
+    this.initialThemeMode = ThemeMode.system,
+  });
 
   /// Reads a bundled file as text. Tests pass their own loader.
   final Future<String> Function(String key)? loadAsset;
+
+  /// Starts in the device's setting unless told otherwise.
+  final ThemeMode initialThemeMode;
 
   @override
   State<RecipesApp> createState() => _RecipesAppState();
@@ -24,11 +31,13 @@ class RecipesApp extends StatefulWidget {
 class _RecipesAppState extends State<RecipesApp> {
   // Null means "follow the browser language", with English as the fallback.
   Locale? _locale;
+  late ThemeMode _themeMode;
   late final Future<List<Recipe>> _recipes;
 
   @override
   void initState() {
     super.initState();
+    _themeMode = widget.initialThemeMode;
     final loader = widget.loadAsset ?? _bundledAsset;
     _recipes = RecipeRepository(loadString: loader).loadAll();
   }
@@ -39,6 +48,8 @@ class _RecipesAppState extends State<RecipesApp> {
 
   void _selectLocale(Locale locale) => setState(() => _locale = locale);
 
+  void _selectTheme(ThemeMode mode) => setState(() => _themeMode = mode);
+
   Route<dynamic>? _onGenerateRoute(RouteSettings settings) {
     const recipePrefix = '/recipes/';
     final name = settings.name ?? '/';
@@ -46,7 +57,11 @@ class _RecipesAppState extends State<RecipesApp> {
       final id = name.substring(recipePrefix.length);
       return MaterialPageRoute<void>(
         settings: settings,
-        builder: (_) => RecipePage(id: id, recipes: _recipes),
+        builder: (_) => RecipePage(
+          id: id,
+          recipes: _recipes,
+          onThemeSelected: _selectTheme,
+        ),
       );
     }
     return MaterialPageRoute<void>(
@@ -54,6 +69,7 @@ class _RecipesAppState extends State<RecipesApp> {
       builder: (_) => HomePage(
         recipes: _recipes,
         onLanguageSelected: _selectLocale,
+        onThemeSelected: _selectTheme,
       ),
     );
   }
@@ -72,6 +88,12 @@ class _RecipesAppState extends State<RecipesApp> {
         colorSchemeSeed: Colors.deepOrange,
         useMaterial3: true,
       ),
+      darkTheme: ThemeData(
+        colorSchemeSeed: Colors.deepOrange,
+        brightness: Brightness.dark,
+        useMaterial3: true,
+      ),
+      themeMode: _themeMode,
       onGenerateRoute: _onGenerateRoute,
     );
   }
