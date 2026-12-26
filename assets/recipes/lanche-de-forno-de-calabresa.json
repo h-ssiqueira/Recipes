@@ -1,0 +1,53 @@
+{
+  "id": "lanche-de-forno-de-calabresa",
+  "category": "savory",
+  "design": "night",
+  "translations": {
+    "en": {
+      "name": "Calabresa Baked Sandwich",
+      "ingredients": [
+        "6 brioche buns",
+        "350 g grated calabresa sausage",
+        "200 g grated mozzarella",
+        "1 tub of requeijão (Brazilian cream cheese)",
+        "6 slices of mozzarella",
+        "Mayonnaise",
+        "Cheiro verde (parsley and chives) to taste",
+        "Seasonings: paprika, oregano, salt",
+        "Optional: butter"
+      ],
+      "steps": [
+        "Mix the grated calabresa with the grated mozzarella",
+        "Add the cheiro verde and the requeijão",
+        "Add the seasonings and mix",
+        "Cut the buns in half and spread mayonnaise",
+        "Fill with the mixture and top with a slice of mozzarella",
+        "Optional: brush the bread with butter",
+        "Bake at 200°C (390°F) for 20 minutes"
+      ]
+    },
+    "pt": {
+      "name": "Lanche de Forno de Calabresa",
+      "ingredients": [
+        "6 pães brioche",
+        "350g de calabresa ralada",
+        "200g de muçarela ralada",
+        "1 pote de requeijão",
+        "6 fatias de muçarela",
+        "Maionese",
+        "Cheiro verde a gosto",
+        "Temperos: páprica, orégano, sal",
+        "Opcional: manteiga"
+      ],
+      "steps": [
+        "Misturar calabresa ralada com a muçarela ralada",
+        "Adicionar cheiro verde e requeijão",
+        "Adicionar os temperos e misturar",
+        "Cortar os pães ao meio e adicionar maionese",
+        "Colocar a massa com uma fatia de muçarela",
+        "Opcional: pincelar o pão com manteiga",
+        "Levar ao forno a 200°C por 20 min"
+      ]
+    }
+  }
+}
