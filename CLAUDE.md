@@ -43,6 +43,7 @@ Before reporting a change as done, run format, analyze, and test. If Flutter is 
 
 ## Rules
 
+- Import Material widgets from `package:material_ui/material_ui.dart`, never from `package:flutter/material.dart`. Since Flutter 3.47 the latter is deprecated, and `flutter analyze --fatal-infos` fails on it. Use `GlobalMaterialLocalizations.delegates` for localization. Do not import `flutter_localizations` alongside it.
 - Every user-facing text must exist in both languages. Add it to `AppStrings` with an English and a Portuguese value. Do not hardcode text in widgets.
 - Every recipe must have `en` and `pt` texts with the same number of ingredients and steps. The tests check this.
 - Each recipe uses its own design. The test "each recipe is drawn in a different design" enforces this. Change or remove that test only after the user has chosen one design.
