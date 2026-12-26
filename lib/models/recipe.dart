@@ -14,6 +14,9 @@ enum RecipeDesign {
 /// Where a recipe is listed on the home page.
 enum RecipeCategory { savory, sweet }
 
+/// How hard a recipe is to make.
+enum RecipeDifficulty { easy, medium, hard }
+
 /// One recipe in one language.
 class RecipeText {
   const RecipeText({
@@ -37,12 +40,16 @@ class RecipeText {
   final List<String> steps;
 }
 
-/// A recipe with its texts in each language.
+/// A recipe with its texts in each language, and the facts shown on its page.
 class Recipe {
   const Recipe({
     required this.id,
     required this.category,
     required this.design,
+    required this.servings,
+    required this.estimatedMinutes,
+    required this.difficulty,
+    required this.image,
     required this.translations,
   });
 
@@ -52,6 +59,10 @@ class Recipe {
       id: json['id'] as String,
       category: RecipeCategory.values.byName(json['category'] as String),
       design: RecipeDesign.values.byName(json['design'] as String),
+      servings: json['servings'] as int,
+      estimatedMinutes: json['estimatedMinutes'] as int,
+      difficulty: RecipeDifficulty.values.byName(json['difficulty'] as String),
+      image: json['image'] as String?,
       translations: translations.map(
         (language, value) => MapEntry(
           language,
@@ -64,6 +75,19 @@ class Recipe {
   final String id;
   final RecipeCategory category;
   final RecipeDesign design;
+
+  /// How many portions the recipe makes.
+  final int servings;
+
+  /// Estimated total time, in minutes, including waiting and baking.
+  final int estimatedMinutes;
+
+  final RecipeDifficulty difficulty;
+
+  /// Asset path of the picture, such as `assets/recipes/brownie.jpg`.
+  /// Null when there is no picture yet.
+  final String? image;
+
   final Map<String, RecipeText> translations;
 
   /// The text for [languageCode], falling back to English.
