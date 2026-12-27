@@ -1,17 +1,19 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:recipes/main.dart';
 
 import '../l10n/app_strings.dart';
+import '../models/design_mode.dart';
 import '../models/recipe.dart';
+import '../widgets/top_bar_actions.dart';
 
-/// Lists the recipes, grouped by category, with the theme and language menus.
+/// Lists the recipes, grouped by category, with the top bar controls.
 class HomePage extends StatelessWidget {
-  const HomePage(
-      {super.key,
-      required this.recipes,
-      required this.onLanguageSelected,
-      required this.onThemeSelected,
-      required this.onDesignSelected});
+  const HomePage({
+    super.key,
+    required this.recipes,
+    required this.onLanguageSelected,
+    required this.onThemeSelected,
+    required this.onDesignSelected,
+  });
 
   final Future<List<Recipe>> recipes;
   final ValueChanged<Locale> onLanguageSelected;
@@ -26,9 +28,11 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(
         title: Text(strings.appTitle),
         actions: [
-          _themeButton(context, strings),
-          _designButton(context, strings),
-          _languageMenu(strings)
+          TopBarActions(
+            onThemeSelected: onThemeSelected,
+            onDesignSelected: onDesignSelected,
+            onLanguageSelected: onLanguageSelected,
+          ),
         ],
       ),
       body: FutureBuilder<List<Recipe>>(
@@ -53,57 +57,6 @@ class HomePage extends StatelessWidget {
           );
         },
       ),
-    );
-  }
-
-  Widget _designButton(BuildContext context, AppStrings strings) {
-    return PopupMenuButton<DesignMode>(
-      tooltip: strings.designTooltip,
-      icon: const Icon(Icons.design_services_rounded),
-      onSelected: onDesignSelected,
-      itemBuilder: (context) => [
-        PopupMenuItem(
-          value: DesignMode.cookbook,
-          child: Text(strings.designCookbook),
-        ),
-        PopupMenuItem(
-          value: DesignMode.random,
-          child: Text(strings.designRandom),
-        ),
-        PopupMenuItem(
-          value: DesignMode.spread,
-          child: Text(strings.designSpread),
-        ),
-      ],
-    );
-  }
-
-  Widget _themeButton(BuildContext context, AppStrings strings) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    return IconButton(
-      tooltip: strings.themeTooltip,
-      icon: Icon(dark ? Icons.light_mode : Icons.dark_mode),
-      onPressed: () {
-        onThemeSelected(dark ? ThemeMode.light : ThemeMode.dark);
-      },
-    );
-  }
-
-  Widget _languageMenu(AppStrings strings) {
-    return PopupMenuButton<Locale>(
-      tooltip: strings.languageMenu,
-      icon: const Icon(Icons.language),
-      onSelected: onLanguageSelected,
-      itemBuilder: (context) => [
-        PopupMenuItem(
-          value: const Locale('en'),
-          child: Text(strings.languageEnglish),
-        ),
-        PopupMenuItem(
-          value: const Locale('pt'),
-          child: Text(strings.languagePortuguese),
-        ),
-      ],
     );
   }
 
