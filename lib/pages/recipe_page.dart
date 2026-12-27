@@ -5,19 +5,21 @@ import 'package:material_ui/material_ui.dart';
 import '../designs/cookbook_recipe_design.dart';
 import '../designs/spread_recipe_design.dart';
 import '../l10n/app_strings.dart';
-import '../main.dart';
+import '../models/design_mode.dart';
 import '../models/recipe.dart';
+import '../widgets/top_bar_actions.dart';
 
-/// Shows one recipe.
+/// Shows one recipe, in the cookbook or the spread layout.
 ///
-/// Each visit draws the recipe in the
-/// cookbook or the spread layout, chosen at random when the page opens. Set
-/// it to false to draw the recipe in the design named in its JSON file.
+/// [design] is the mode chosen on the home page. With [DesignMode.random], the
+/// layout is picked when the page opens. The design control in the top bar
+/// switches the layout at once and is reported through [onDesignSelected].
 class RecipePage extends StatefulWidget {
   const RecipePage({
     super.key,
     required this.id,
     required this.recipes,
+    required this.design,
     required this.onLanguageSelected,
     required this.onThemeSelected,
     required this.onDesignSelected,
@@ -26,9 +28,10 @@ class RecipePage extends StatefulWidget {
 
   final String id;
   final Future<List<Recipe>> recipes;
+  final DesignMode design;
   final ValueChanged<Locale> onLanguageSelected;
   final ValueChanged<ThemeMode> onThemeSelected;
-  final DesignMode onDesignSelected;
+  final ValueChanged<DesignMode> onDesignSelected;
 
   /// Source of the random choice. Tests pass a seeded one.
   final Random? random;
@@ -38,17 +41,27 @@ class RecipePage extends StatefulWidget {
 }
 
 class _RecipePageState extends State<RecipePage> {
-  // Chosen once per visit, so changing the theme or language keeps it.
-  late final bool _showSpread;
+  late final Random _random;
+  late bool _showSpread;
 
   @override
   void initState() {
     super.initState();
-    _showSpread = switch (widget.onDesignSelected) {
+    _random = widget.random ?? Random();
+    _showSpread = _spreadFor(widget.design);
+  }
+
+  bool _spreadFor(DesignMode mode) {
+    return switch (mode) {
       DesignMode.cookbook => false,
       DesignMode.spread => true,
-      DesignMode.random => (widget.random ?? Random()).nextBool(),
+      DesignMode.random => _random.nextBool(),
     };
+  }
+
+  void _selectDesign(DesignMode mode) {
+    setState(() => _showSpread = _spreadFor(mode));
+    widget.onDesignSelected(mode);
   }
 
   @override
@@ -80,18 +93,35 @@ class _RecipePageState extends State<RecipePage> {
 
   Widget _message(String message) {
     return Scaffold(
-      appBar: AppBar(),
+      appBar: AppBar(
+        actions: [
+          TopBarActions(
+            onThemeSelected: widget.onThemeSelected,
+            onDesignSelected: _selectDesign,
+            onLanguageSelected: widget.onLanguageSelected,
+          ),
+        ],
+      ),
       body: Center(child: Text(message)),
     );
   }
 
   Widget _designFor(Recipe recipe, RecipeText text) {
-    final onThemeSelected = widget.onThemeSelected;
-
-    return _showSpread
-        ? SpreadRecipeDesign(
-            recipe: recipe, text: text, onThemeSelected: onThemeSelected)
-        : CookbookRecipeDesign(
-            recipe: recipe, text: text, onThemeSelected: onThemeSelected);
+    if (_showSpread) {
+      return SpreadRecipeDesign(
+        recipe: recipe,
+        text: text,
+        onLanguageSelected: widget.onLanguageSelected,
+        onThemeSelected: widget.onThemeSelected,
+        onDesignSelected: _selectDesign,
+      );
+    }
+    return CookbookRecipeDesign(
+      recipe: recipe,
+      text: text,
+      onLanguageSelected: widget.onLanguageSelected,
+      onThemeSelected: widget.onThemeSelected,
+      onDesignSelected: _selectDesign,
+    );
   }
 }
