@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'data/recipe_repository.dart';
 import 'l10n/app_strings.dart';
+import 'models/design_mode.dart';
 import 'models/recipe.dart';
 import 'pages/home_page.dart';
 import 'pages/recipe_page.dart';
@@ -10,8 +11,6 @@ import 'pages/recipe_page.dart';
 void main() {
   runApp(const RecipesApp());
 }
-
-enum DesignMode { cookbook, spread, random }
 
 class RecipesApp extends StatefulWidget {
   const RecipesApp({
@@ -64,11 +63,13 @@ class _RecipesAppState extends State<RecipesApp> {
       return MaterialPageRoute<void>(
         settings: settings,
         builder: (_) => RecipePage(
-            id: id,
-            recipes: _recipes,
-            onLanguageSelected: _selectLocale,
-            onThemeSelected: _selectTheme,
-            onDesignSelected: _designMode),
+          id: id,
+          recipes: _recipes,
+          design: _designMode,
+          onLanguageSelected: _selectLocale,
+          onThemeSelected: _selectTheme,
+          onDesignSelected: _selectDesign,
+        ),
       );
     }
     return MaterialPageRoute<void>(
