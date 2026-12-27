@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:recipes/main.dart';
 
 import '../l10n/app_strings.dart';
 import '../models/recipe.dart';
@@ -10,11 +11,13 @@ class HomePage extends StatelessWidget {
     required this.recipes,
     required this.onLanguageSelected,
     required this.onThemeSelected,
+    required this.onDesignSelected
   });
 
   final Future<List<Recipe>> recipes;
   final ValueChanged<Locale> onLanguageSelected;
   final ValueChanged<ThemeMode> onThemeSelected;
+  final ValueChanged<DesignMode> onDesignSelected;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +26,7 @@ class HomePage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(strings.appTitle),
-        actions: [_themeButton(context, strings), _languageMenu(strings)],
+        actions: [_themeButton(context, strings), _designButton(context, strings), _languageMenu(strings)],
       ),
       body: FutureBuilder<List<Recipe>>(
         future: recipes,
@@ -47,6 +50,28 @@ class HomePage extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+
+  Widget _designButton(BuildContext context, AppStrings strings) {
+    return PopupMenuButton<DesignMode>(
+      tooltip: strings.designTooltip,
+      icon: const Icon(Icons.design_services_rounded),
+      onSelected: onDesignSelected,
+      itemBuilder: (context) => [
+        PopupMenuItem(
+          value: DesignMode.cookbook,
+          child: Text(strings.designCookbook),
+        ),
+        PopupMenuItem(
+          value: DesignMode.random,
+          child: Text(strings.designRandom),
+        ),
+        PopupMenuItem(
+          value: DesignMode.spread,
+          child: Text(strings.designSpread),
+        ),
+      ],
     );
   }
 

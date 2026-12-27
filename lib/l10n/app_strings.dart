@@ -13,6 +13,10 @@ class AppStrings {
     required this.languageEnglish,
     required this.languagePortuguese,
     required this.themeTooltip,
+    required this.designTooltip,
+    required this.designCookbook,
+    required this.designRandom,
+    required this.designSpread,
     required this.savory,
     required this.sweet,
     required this.ingredients,
@@ -33,6 +37,10 @@ class AppStrings {
   final String languageEnglish;
   final String languagePortuguese;
   final String themeTooltip;
+  final String designTooltip;
+  final String designCookbook;
+  final String designRandom;
+  final String designSpread;
   final String savory;
   final String sweet;
   final String ingredients;
@@ -51,8 +59,12 @@ class AppStrings {
     appTitle: 'Recipes',
     languageMenu: 'Language',
     languageEnglish: 'English',
-    languagePortuguese: 'Português',
+    languagePortuguese: 'Portuguese',
     themeTooltip: 'Light or dark mode',
+    designTooltip: 'Choose your design',
+    designCookbook: 'cookbook',
+    designRandom: 'random',
+    designSpread: 'spread',
     savory: 'Savory',
     sweet: 'Sweet',
     ingredients: 'Ingredients',
@@ -71,9 +83,13 @@ class AppStrings {
   static const pt = AppStrings(
     appTitle: 'Receitas',
     languageMenu: 'Idioma',
-    languageEnglish: 'English',
+    languageEnglish: 'Inglês',
     languagePortuguese: 'Português',
     themeTooltip: 'Modo claro ou escuro',
+    designTooltip: 'Escolha o layout',
+    designCookbook: 'Livro de receitas',
+    designRandom: 'Aleatório',
+    designSpread: 'Página dupla',
     savory: 'Salgadas',
     sweet: 'Doces',
     ingredients: 'Ingredientes',
@@ -104,13 +120,10 @@ class AppStrings {
 
   /// The label for a difficulty level, such as "Easy" or "Fácil".
   String difficultyLabel(RecipeDifficulty difficulty) {
-    switch (difficulty) {
-      case RecipeDifficulty.easy:
-        return difficultyEasy;
-      case RecipeDifficulty.medium:
-        return difficultyMedium;
-      case RecipeDifficulty.hard:
-        return difficultyHard;
-    }
+    return switch (difficulty) {
+      RecipeDifficulty.easy => difficultyEasy,
+      RecipeDifficulty.medium => difficultyMedium,
+      RecipeDifficulty.hard => difficultyHard
+    };
   }
 }

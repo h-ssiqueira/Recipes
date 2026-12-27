@@ -11,6 +11,12 @@ void main() {
   runApp(const RecipesApp());
 }
 
+enum DesignMode {
+  cookbook,
+  spread,
+  random
+}
+
 class RecipesApp extends StatefulWidget {
   const RecipesApp({
     super.key,
@@ -32,12 +38,14 @@ class _RecipesAppState extends State<RecipesApp> {
   // Null means "follow the browser language", with English as the fallback.
   Locale? _locale;
   late ThemeMode _themeMode;
+  late DesignMode _designMode;
   late final Future<List<Recipe>> _recipes;
 
   @override
   void initState() {
     super.initState();
     _themeMode = widget.initialThemeMode;
+    _designMode = DesignMode.random;
     final loader = widget.loadAsset ?? _bundledAsset;
     _recipes = RecipeRepository(loadString: loader).loadAll();
   }
@@ -50,6 +58,8 @@ class _RecipesAppState extends State<RecipesApp> {
 
   void _selectTheme(ThemeMode mode) => setState(() => _themeMode = mode);
 
+  void _selectDesign(DesignMode mode) => setState(() => _designMode = mode);
+
   Route<dynamic>? _onGenerateRoute(RouteSettings settings) {
     const recipePrefix = '/recipes/';
     final name = settings.name ?? '/';
@@ -60,7 +70,9 @@ class _RecipesAppState extends State<RecipesApp> {
         builder: (_) => RecipePage(
           id: id,
           recipes: _recipes,
+          onLanguageSelected: _selectLocale,
           onThemeSelected: _selectTheme,
+          onDesignSelected: _designMode
         ),
       );
     }
@@ -70,6 +82,7 @@ class _RecipesAppState extends State<RecipesApp> {
         recipes: _recipes,
         onLanguageSelected: _selectLocale,
         onThemeSelected: _selectTheme,
+        onDesignSelected: _selectDesign,
       ),
     );
   }
