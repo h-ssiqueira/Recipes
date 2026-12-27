@@ -10,37 +10,26 @@
 ## Description
 A collection of dish recipes, published as a static Flutter web site.
 
-**Status:** the recipe pages are in progress. Each visit to a recipe draws it in one of two cookbook layouts, chosen at random.
+Each recipe shows its servings, estimated time, difficulty, ingredients, and step-by-step preparation. A picture is optional.
+
+**Status:** the recipe pages are in progress.
 
 ## Live site
 https://h-ssiqueira.github.io/Recipes/
 
 ## Languages
-The site is available in English and Portuguese (Brazil). Use the language icon in the top bar to switch. The site starts in your browser's language when it is supported, and in English otherwise.
+The site is available in English and Portuguese (Brazil). Use the language icon on the home page to switch. The site starts in your browser's language when it is supported, and in English otherwise.
 
 ## Light and dark mode
-The site follows your device's light or dark setting. Use the sun/moon icon in the top bar to switch. Both recipe layouts work in either mode.
+The site follows your device's light or dark setting. Use the sun/moon icon in the top bar to switch. It is available on the home page and on each recipe. Both recipe layouts work in either mode.
 
 ## Recipe layouts
-Each time a recipe opens, it is drawn in one of two layouts, chosen at random:
+The home page has a design icon in the top bar that chooses how recipes are drawn:
+* **Random** (default): each time a recipe opens, one of the two layouts is picked at random.
 * **Cookbook:** a picture panel on top, the title and ingredients on a tinted sidebar, and numbered directions beside them.
 * **Spread:** two facing pages, with the picture, title, and ingredients on the left and the steps on a darker page on the right.
 
-Both layouts show the servings, the estimated time, and the difficulty. A recipe without a picture shows a placeholder.
-
-The nine designs from earlier are still in `lib/designs/`. To draw each recipe in its own design (the `design` field in its JSON file), set `randomLayouts` to `false` in `lib/pages/recipe_page.dart`. Those designs do not show the servings, time, and difficulty yet.
-
-| Recipe | Category | Design (JSON) |
-|---|---|---|
-| Baked Eggs | Savory | editorial |
-| Baked Omelette | Savory | cards |
-| Calabresa Baked Sandwich | Savory | night |
-| Pizza Calzone | Savory | receipt |
-| Flourless Chicken Pizza | Savory | magazine |
-| Apple Brownie | Sweet | minimal |
-| Chocolate Mousse (simple) | Sweet | chalkboard |
-| Chocolate Mousse (traditional) | Sweet | bento |
-| Spoon Cake (Bolo de Colher) | Sweet | neo |
+Both layouts show the servings, the estimated time, and the difficulty. A recipe without a picture shows a placeholder. The choice applies to the next recipe you open.
 
 ### Recipe format
 Each recipe is a JSON file in `assets/recipes/`:
@@ -49,7 +38,7 @@ Each recipe is a JSON file in `assets/recipes/`:
 |---|---|---|
 | `id` | yes | Lowercase with hyphens, same as the file name |
 | `category` | yes | `savory` or `sweet` |
-| `design` | yes | One of the nine design names |
+| `design` | yes | One of the design names in `lib/models/recipe.dart`. The app does not use it for display. |
 | `servings` | yes | Number of portions |
 | `estimatedMinutes` | yes | Estimated total time, in minutes |
 | `difficulty` | yes | `easy`, `medium`, or `hard` |
@@ -65,7 +54,7 @@ Ingredients are required. Steps should be written in both languages. A missing s
 4. Fill in `en` and `pt`. Keep the same number of ingredients and steps in both. Use `"steps": []` if the preparation is not written yet.
 5. To add a picture, put the image in `assets/recipes/` and set `image` to its path. Keep it under 300 KB.
 
-Run `flutter test` after adding a recipe. The tests check the files, the translations, and the layouts. Warnings about missing steps or pictures appear in the output as `WARNING:` lines.
+Run `flutter test` after adding a recipe. The tests check the files, the translations, and the servings and times. Warnings about missing steps or pictures appear in the output as `WARNING:` lines.
 
 ## Executing
 Requirements: [Flutter SDK](https://docs.flutter.dev/get-started/install) (stable channel).
@@ -95,18 +84,18 @@ flutter build web --release --base-href "/Recipes/"
 
 ## Project structure
 ```
-.claude/skills/   Claude Code skills for pages and recipe format
+.claude/skills/   Claude Code skills for pages and the recipe format
 .github/          CI and deployment workflow
 assets/recipes/   Recipes as JSON, one file per recipe, plus index.json and pictures
 lib/              App code
-lib/designs/      The cookbook and spread layouts, and the nine earlier designs
+lib/designs/      The cookbook and spread layouts
 lib/l10n/         All user-facing text, in English and Portuguese
 lib/models/       Recipe data types
-lib/pages/        One file per screen
+lib/pages/        Home page and recipe page
 lib/widgets/      Shared parts of the recipe pages (servings row, picture)
 test/             Tests
-web/              Web entry page and manifest
+web/              Web entry page, manifest, and favicon
 ```
 
 ## Development with Claude Code
-See [CLAUDE.md](CLAUDE.md) for project rules and commands.
+See [CLAUDE.md](CLAUDE.md) for project rules, commands, and known issues.
