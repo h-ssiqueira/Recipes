@@ -12,7 +12,7 @@ Recipes is a Flutter web app with dish recipes, published as a static site on Gi
 
 ### Current state (branch `feature/cookbook-layouts`, not yet merged)
 
-- The nine recipes from `receitas.md` (originally on `feature/rascunho`) are JSON files in `assets/recipes/`. Each has `servings`, `estimatedMinutes`, `difficulty`, and `en` and `pt` texts. `image` is `null` for all nine, so each one produces a warning. Two recipes (Baked Eggs and Chocolate Mousse (simple)) have no steps, which also produces a warning.
+- The nine recipes from `receitas.md` (originally on `feature/rascunho`) are JSON files in `assets/recipes/`. Each has `servings`, `estimatedMinutes`, `difficulty`, and `en` and `pt` texts. Only the traditional chocolate mousse has a picture (`assets/recipes/mousse-chocolate-tradicional.png`). The other eight have `image` set to `null`, so each one produces a warning. Two recipes (Baked Eggs and Chocolate Mousse (simple)) have no steps, which also produces a warning.
 - Home page top bar: theme toggle, design selector (`cookbook`, `random`, or `spread`; default `random`), and language menu.
 - Recipe page: draws the recipe in the cookbook or spread layout chosen with the design selector. The choice is made when the page opens and stays until it closes. Changing the design on the home page applies to the next recipe opened.
 - Both layouts work in light and dark mode, and show the picture (or a placeholder), servings, estimated time, difficulty, ingredients, and steps.
