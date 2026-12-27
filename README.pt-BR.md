@@ -18,18 +18,18 @@ Cada receita mostra as porções, o tempo estimado, a dificuldade, os ingredient
 https://h-ssiqueira.github.io/Recipes/
 
 ## Idiomas
-O site está disponível em inglês e em português (Brasil). Use o ícone de idioma na tela inicial para trocar. O site abre no idioma do seu navegador, quando ele é suportado, e em inglês nos demais casos.
+O site está disponível em inglês e em português (Brasil). Use o ícone de idioma na barra superior, na tela inicial ou em uma receita, para trocar. O site abre no idioma do seu navegador, quando ele é suportado, e em inglês nos demais casos.
 
 ## Modo claro e escuro
 O site segue a configuração de claro ou escuro do seu dispositivo. Use o ícone de sol/lua na barra superior para trocar. Ele está disponível na tela inicial e em cada receita. Os dois layouts de receita funcionam nos dois modos.
 
 ## Layouts de receita
-A tela inicial tem um ícone de design na barra superior, que escolhe como as receitas são exibidas:
+A barra superior da tela inicial e de cada receita tem um ícone de design, que escolhe como as receitas são exibidas:
 * **Aleatório** (padrão): cada vez que uma receita é aberta, um dos dois layouts é escolhido ao acaso.
 * **Livro de receitas:** um painel com foto no topo, o título e os ingredientes em uma coluna lateral colorida, e o modo de preparo numerado ao lado.
 * **Página dupla:** duas páginas abertas, com a foto, o título e os ingredientes na página da esquerda e os passos numa página mais escura à direita.
 
-Os dois layouts mostram as porções, o tempo estimado e a dificuldade. Uma receita sem foto mostra um espaço reservado. A escolha vale para a próxima receita que você abrir.
+Os dois layouts mostram as porções, o tempo estimado e a dificuldade. Uma receita sem foto mostra um espaço reservado. Trocar o design em uma receita muda o layout dela na hora, e a escolha também vale para a próxima receita que você abrir.
 
 ### Formato da receita
 Cada receita é um arquivo JSON em `assets/recipes/`:
@@ -90,9 +90,9 @@ assets/recipes/   Receitas em JSON, um arquivo por receita, index.json e fotos
 lib/              Código do app
 lib/designs/      Os layouts de livro e de página dupla
 lib/l10n/         Todos os textos visíveis ao usuário, em inglês e português
-lib/models/       Tipos de dados das receitas
+lib/models/       Tipos de dados das receitas e o modo de design
 lib/pages/        Tela inicial e página de receita
-lib/widgets/      Partes compartilhadas das páginas de receita (porções, foto)
+lib/widgets/      Partes compartilhadas: controles da barra superior, porções, foto
 test/             Testes
 web/              Página web de entrada, manifesto e favicon
 ```
