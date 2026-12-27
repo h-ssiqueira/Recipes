@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_strings.dart';
+import '../models/design_mode.dart';
 import '../models/recipe.dart';
 import '../widgets/recipe_meta_row.dart';
 import '../widgets/recipe_picture.dart';
+import '../widgets/top_bar_actions.dart';
 
 /// A cookbook page: a picture panel on top, the title and ingredients on a
 /// tinted sidebar, and numbered directions beside them. Stacks when narrow.
@@ -12,18 +14,21 @@ class CookbookRecipeDesign extends StatelessWidget {
     super.key,
     required this.recipe,
     required this.text,
+    required this.onLanguageSelected,
     required this.onThemeSelected,
+    required this.onDesignSelected,
   });
 
   final Recipe recipe;
   final RecipeText text;
+  final ValueChanged<Locale> onLanguageSelected;
   final ValueChanged<ThemeMode> onThemeSelected;
+  final ValueChanged<DesignMode> onDesignSelected;
 
   @override
   Widget build(BuildContext context) {
     final strings = AppStrings.of(context);
     final palette = _Palette.of(context);
-    final dark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
       backgroundColor: palette.paper,
@@ -33,12 +38,10 @@ class CookbookRecipeDesign extends StatelessWidget {
         elevation: 0,
         title: Text(strings.categoryLabel(recipe.category)),
         actions: [
-          IconButton(
-            tooltip: strings.themeTooltip,
-            icon: Icon(dark ? Icons.light_mode : Icons.dark_mode),
-            onPressed: () {
-              onThemeSelected(dark ? ThemeMode.light : ThemeMode.dark);
-            },
+          TopBarActions(
+            onThemeSelected: onThemeSelected,
+            onDesignSelected: onDesignSelected,
+            onLanguageSelected: onLanguageSelected,
           ),
         ],
       ),
