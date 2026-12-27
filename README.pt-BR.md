@@ -10,36 +10,51 @@
 ## Descrição
 Uma coleção de receitas de pratos, publicada como um site Flutter estático.
 
-**Status:** as páginas de receitas estão em andamento. Cada receita é exibida com um design próprio, para que os designs possam ser comparados e o melhor seja mantido depois.
+Cada receita mostra as porções, o tempo estimado, a dificuldade, os ingredientes e o modo de preparo passo a passo. A foto é opcional.
+
+**Status:** as páginas de receitas estão em andamento.
 
 ## Site no ar
 https://h-ssiqueira.github.io/Recipes/
 
 ## Idiomas
-O site está disponível em inglês e em português (Brasil). Use o ícone de idioma na barra superior para trocar. O site abre no idioma do seu navegador, quando ele é suportado, e em inglês nos demais casos.
+O site está disponível em inglês e em português (Brasil). Use o ícone de idioma na tela inicial para trocar. O site abre no idioma do seu navegador, quando ele é suportado, e em inglês nos demais casos.
 
-## Receitas e designs
-Cada receita tem o seu próprio design de página.
+## Modo claro e escuro
+O site segue a configuração de claro ou escuro do seu dispositivo. Use o ícone de sol/lua na barra superior para trocar. Ele está disponível na tela inicial e em cada receita. Os dois layouts de receita funcionam nos dois modos.
 
-| Receita | Categoria | Design |
+## Layouts de receita
+A tela inicial tem um ícone de design na barra superior, que escolhe como as receitas são exibidas:
+* **Aleatório** (padrão): cada vez que uma receita é aberta, um dos dois layouts é escolhido ao acaso.
+* **Livro de receitas:** um painel com foto no topo, o título e os ingredientes em uma coluna lateral colorida, e o modo de preparo numerado ao lado.
+* **Página dupla:** duas páginas abertas, com a foto, o título e os ingredientes na página da esquerda e os passos numa página mais escura à direita.
+
+Os dois layouts mostram as porções, o tempo estimado e a dificuldade. Uma receita sem foto mostra um espaço reservado. A escolha vale para a próxima receita que você abrir.
+
+### Formato da receita
+Cada receita é um arquivo JSON em `assets/recipes/`:
+
+| Campo | Obrigatório | Valor |
 |---|---|---|
-| Ovos Assados | Salgadas | editorial |
-| Omelete Assado | Salgadas | cards |
-| Lanche de Forno de Calabresa | Salgadas | night |
-| Calzone de Pizza | Salgadas | receipt |
-| Pizza Sem Farinha | Salgadas | magazine |
-| Brownie | Doces | minimal |
-| Mousse Chocolate (simples) | Doces | chalkboard |
-| Mousse Chocolate (tradicional) | Doces | bento |
-| Bolo de Colher | Doces | neo |
+| `id` | sim | Minúsculas, com hífens, igual ao nome do arquivo |
+| `category` | sim | `savory` (salgadas) ou `sweet` (doces) |
+| `design` | sim | Um dos nomes de design em `lib/models/recipe.dart`. O app não o usa para exibir. |
+| `servings` | sim | Número de porções |
+| `estimatedMinutes` | sim | Tempo total estimado, em minutos |
+| `difficulty` | sim | `easy` (fácil), `medium` (médio) ou `hard` (difícil) |
+| `image` | não | Caminho da foto, como `assets/recipes/brownie.jpg`, ou `null` |
+| `translations` | sim | `en` e `pt`, cada um com `name`, `ingredients` e `steps` |
+
+Os ingredientes são obrigatórios. O modo de preparo deve ser escrito nos dois idiomas. Um modo de preparo ou uma foto que faltam são avisados como alerta, e não como erro.
 
 ### Como adicionar uma receita
 1. Copie um arquivo existente de `assets/recipes/` para `<id>.json`. Use um id em minúsculas, com hífens.
 2. Adicione o id em `assets/recipes/index.json`.
-3. Defina `category` (`savory` para salgadas ou `sweet` para doces) e `design` (`editorial`, `cards`, `night`, `receipt`, `magazine`, `minimal`, `chalkboard`, `bento` ou `neo`). Cada receita precisa de um design que nenhuma outra receita use.
+3. Preencha os campos da tabela acima.
 4. Preencha `en` e `pt`. Mantenha o mesmo número de ingredientes e de passos nos dois idiomas. Use `"steps": []` se o modo de preparo ainda não foi escrito.
+5. Para adicionar uma foto, coloque a imagem em `assets/recipes/` e defina `image` com o caminho dela. Mantenha o arquivo com menos de 300 KB.
 
-Execute `flutter test` depois de adicionar uma receita. Os testes verificam os arquivos, as traduções e os designs.
+Execute `flutter test` depois de adicionar uma receita. Os testes verificam os arquivos, as traduções, as porções e os tempos. Os avisos sobre modo de preparo ou foto que faltam aparecem na saída como linhas `WARNING:`.
 
 ## Executando
 Requisitos: [Flutter SDK](https://docs.flutter.dev/get-started/install) (canal stable).
@@ -69,17 +84,18 @@ flutter build web --release --base-href "/Recipes/"
 
 ## Estrutura do projeto
 ```
-.claude/skills/   Skill do Claude Code para criar e testar páginas
+.claude/skills/   Skills do Claude Code para páginas e formato de receita
 .github/          Workflow de CI e deploy
-assets/recipes/   Receitas em JSON, um arquivo por receita, e o index.json
+assets/recipes/   Receitas em JSON, um arquivo por receita, index.json e fotos
 lib/              Código do app
-lib/designs/      Os nove designs das páginas de receita
+lib/designs/      Os layouts de livro e de página dupla
 lib/l10n/         Todos os textos visíveis ao usuário, em inglês e português
 lib/models/       Tipos de dados das receitas
-lib/pages/        Um arquivo por tela
+lib/pages/        Tela inicial e página de receita
+lib/widgets/      Partes compartilhadas das páginas de receita (porções, foto)
 test/             Testes
-web/              Página web de entrada e manifesto
+web/              Página web de entrada, manifesto e favicon
 ```
 
 ## Desenvolvimento com Claude Code
-Veja [CLAUDE.md](CLAUDE.md) para as regras do projeto e os comandos.
+Veja [CLAUDE.md](CLAUDE.md) para as regras do projeto, os comandos e os problemas conhecidos.

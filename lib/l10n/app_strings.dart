@@ -12,6 +12,11 @@ class AppStrings {
     required this.languageMenu,
     required this.languageEnglish,
     required this.languagePortuguese,
+    required this.themeTooltip,
+    required this.designTooltip,
+    required this.designCookbook,
+    required this.designRandom,
+    required this.designSpread,
     required this.savory,
     required this.sweet,
     required this.ingredients,
@@ -20,12 +25,22 @@ class AppStrings {
     required this.noRecipes,
     required this.loadError,
     required this.recipeNotFound,
+    required this.servingsUnit,
+    required this.minutesUnit,
+    required this.difficultyEasy,
+    required this.difficultyMedium,
+    required this.difficultyHard,
   });
 
   final String appTitle;
   final String languageMenu;
   final String languageEnglish;
   final String languagePortuguese;
+  final String themeTooltip;
+  final String designTooltip;
+  final String designCookbook;
+  final String designRandom;
+  final String designSpread;
   final String savory;
   final String sweet;
   final String ingredients;
@@ -34,12 +49,22 @@ class AppStrings {
   final String noRecipes;
   final String loadError;
   final String recipeNotFound;
+  final String servingsUnit;
+  final String minutesUnit;
+  final String difficultyEasy;
+  final String difficultyMedium;
+  final String difficultyHard;
 
   static const en = AppStrings(
     appTitle: 'Recipes',
     languageMenu: 'Language',
     languageEnglish: 'English',
-    languagePortuguese: 'Português',
+    languagePortuguese: 'Portuguese',
+    themeTooltip: 'Light or dark mode',
+    designTooltip: 'Choose your design',
+    designCookbook: 'cookbook',
+    designRandom: 'random',
+    designSpread: 'spread',
     savory: 'Savory',
     sweet: 'Sweet',
     ingredients: 'Ingredients',
@@ -48,13 +73,23 @@ class AppStrings {
     noRecipes: 'No recipes yet',
     loadError: 'Could not load the recipes',
     recipeNotFound: 'Recipe not found',
+    servingsUnit: 'servings',
+    minutesUnit: 'min',
+    difficultyEasy: 'Easy',
+    difficultyMedium: 'Medium',
+    difficultyHard: 'Hard',
   );
 
   static const pt = AppStrings(
     appTitle: 'Receitas',
     languageMenu: 'Idioma',
-    languageEnglish: 'English',
+    languageEnglish: 'Inglês',
     languagePortuguese: 'Português',
+    themeTooltip: 'Modo claro ou escuro',
+    designTooltip: 'Escolha o layout',
+    designCookbook: 'Livro de receitas',
+    designRandom: 'Aleatório',
+    designSpread: 'Página dupla',
     savory: 'Salgadas',
     sweet: 'Doces',
     ingredients: 'Ingredientes',
@@ -63,6 +98,11 @@ class AppStrings {
     noRecipes: 'Nenhuma receita ainda',
     loadError: 'Não foi possível carregar as receitas',
     recipeNotFound: 'Receita não encontrada',
+    servingsUnit: 'porções',
+    minutesUnit: 'min',
+    difficultyEasy: 'Fácil',
+    difficultyMedium: 'Médio',
+    difficultyHard: 'Difícil',
   );
 
   /// The strings for the language of [context], falling back to English.
@@ -76,5 +116,14 @@ class AppStrings {
   /// The label for a recipe category, such as "Savory" or "Salgadas".
   String categoryLabel(RecipeCategory category) {
     return category == RecipeCategory.sweet ? sweet : savory;
+  }
+
+  /// The label for a difficulty level, such as "Easy" or "Fácil".
+  String difficultyLabel(RecipeDifficulty difficulty) {
+    return switch (difficulty) {
+      RecipeDifficulty.easy => difficultyEasy,
+      RecipeDifficulty.medium => difficultyMedium,
+      RecipeDifficulty.hard => difficultyHard
+    };
   }
 }

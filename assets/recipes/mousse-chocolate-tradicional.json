@@ -2,6 +2,10 @@
   "id": "mousse-chocolate-tradicional",
   "category": "sweet",
   "design": "bento",
+  "servings": 6,
+  "estimatedMinutes": 150,
+  "difficulty": "medium",
+  "image": "assets/recipes/mousse-chocolate-tradicional.png",
   "translations": {
     "en": {
       "name": "Chocolate Mousse (traditional)",

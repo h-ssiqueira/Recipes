@@ -2,6 +2,10 @@
   "id": "mousse-chocolate-simples",
   "category": "sweet",
   "design": "chalkboard",
+  "servings": 4,
+  "estimatedMinutes": 10,
+  "difficulty": "easy",
+  "image": null,
   "translations": {
     "en": {
       "name": "Chocolate Mousse (simple)",

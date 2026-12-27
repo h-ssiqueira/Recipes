@@ -1,9 +1,14 @@
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:recipes/data/recipe_repository.dart';
+import 'package:recipes/designs/cookbook_recipe_design.dart';
+import 'package:recipes/designs/spread_recipe_design.dart';
 import 'package:recipes/l10n/app_strings.dart';
 import 'package:recipes/main.dart';
+import 'package:recipes/pages/recipe_page.dart';
 
 /// Reads the bundled assets straight from the project folder.
 Future<String> _readProjectFile(String key) async {
@@ -34,7 +39,9 @@ void main() {
     expect(find.text('Ovos Assados'), findsOneWidget);
   });
 
-  testWidgets('opens a recipe in its own design', (tester) async {
+  testWidgets('opens a recipe with its servings and difficulty', (
+    tester,
+  ) async {
     await tester.pumpWidget(const RecipesApp(loadAsset: _readProjectFile));
     await tester.pumpAndSettle();
 
@@ -43,5 +50,88 @@ void main() {
 
     expect(find.text('3 tablespoons tomato sauce'), findsOneWidget);
     expect(find.text(AppStrings.en.noSteps), findsOneWidget);
+    expect(find.text('2 servings'), findsOneWidget);
+    expect(find.text(AppStrings.en.difficultyEasy), findsOneWidget);
+  });
+
+  testWidgets('draws a recipe in dark mode without errors', (tester) async {
+    await tester.pumpWidget(
+      const RecipesApp(
+        loadAsset: _readProjectFile,
+        initialThemeMode: ThemeMode.dark,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Baked Eggs'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('3 tablespoons tomato sauce'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('chooses the cookbook or the spread layout at random', (
+    tester,
+  ) async {
+    const repository = RecipeRepository(loadString: _readProjectFile);
+    final layouts = <Type>{};
+    for (var seed = 0; seed < 20; seed++) {
+      await tester.pumpWidget(
+        MaterialApp(
+          key: ValueKey(seed),
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: RecipePage(
+            id: 'ovos-assados',
+            recipes: repository.loadAll(),
+            onLanguageSelected: (_) {},
+            onThemeSelected: (_) {},
+            onDesignSelected: DesignMode.random,
+            random: Random(seed),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      layouts.add(
+        find.byType(CookbookRecipeDesign).evaluate().isNotEmpty
+            ? CookbookRecipeDesign
+            : SpreadRecipeDesign,
+      );
+    }
+    expect(layouts, {CookbookRecipeDesign, SpreadRecipeDesign});
+  });
+
+  testWidgets('uses the selected cookbook or spread layout', (tester) async {
+    const repository = RecipeRepository(loadString: _readProjectFile);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        home: RecipePage(
+          id: 'ovos-assados',
+          recipes: repository.loadAll(),
+          onLanguageSelected: (_) {},
+          onThemeSelected: (_) {},
+          onDesignSelected: DesignMode.cookbook,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(CookbookRecipeDesign), findsOneWidget);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        home: RecipePage(
+          key: const ValueKey(DesignMode.spread),
+          id: 'ovos-assados',
+          recipes: repository.loadAll(),
+          onLanguageSelected: (_) {},
+          onThemeSelected: (_) {},
+          onDesignSelected: DesignMode.spread,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(SpreadRecipeDesign), findsOneWidget);
   });
 }
