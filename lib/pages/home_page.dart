@@ -6,13 +6,12 @@ import '../models/recipe.dart';
 
 /// Lists the recipes, grouped by category, with the theme and language menus.
 class HomePage extends StatelessWidget {
-  const HomePage({
-    super.key,
-    required this.recipes,
-    required this.onLanguageSelected,
-    required this.onThemeSelected,
-    required this.onDesignSelected
-  });
+  const HomePage(
+      {super.key,
+      required this.recipes,
+      required this.onLanguageSelected,
+      required this.onThemeSelected,
+      required this.onDesignSelected});
 
   final Future<List<Recipe>> recipes;
   final ValueChanged<Locale> onLanguageSelected;
@@ -26,7 +25,11 @@ class HomePage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(strings.appTitle),
-        actions: [_themeButton(context, strings), _designButton(context, strings), _languageMenu(strings)],
+        actions: [
+          _themeButton(context, strings),
+          _designButton(context, strings),
+          _languageMenu(strings)
+        ],
       ),
       body: FutureBuilder<List<Recipe>>(
         future: recipes,

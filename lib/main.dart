@@ -11,11 +11,7 @@ void main() {
   runApp(const RecipesApp());
 }
 
-enum DesignMode {
-  cookbook,
-  spread,
-  random
-}
+enum DesignMode { cookbook, spread, random }
 
 class RecipesApp extends StatefulWidget {
   const RecipesApp({
@@ -68,12 +64,11 @@ class _RecipesAppState extends State<RecipesApp> {
       return MaterialPageRoute<void>(
         settings: settings,
         builder: (_) => RecipePage(
-          id: id,
-          recipes: _recipes,
-          onLanguageSelected: _selectLocale,
-          onThemeSelected: _selectTheme,
-          onDesignSelected: _designMode
-        ),
+            id: id,
+            recipes: _recipes,
+            onLanguageSelected: _selectLocale,
+            onThemeSelected: _selectTheme,
+            onDesignSelected: _designMode),
       );
     }
     return MaterialPageRoute<void>(

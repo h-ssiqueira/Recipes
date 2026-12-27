@@ -87,9 +87,11 @@ class _RecipePageState extends State<RecipePage> {
 
   Widget _designFor(Recipe recipe, RecipeText text) {
     final onThemeSelected = widget.onThemeSelected;
-    
-    return _showSpread ?
-      SpreadRecipeDesign(recipe: recipe, text: text, onThemeSelected: onThemeSelected) :
-      CookbookRecipeDesign(recipe: recipe, text: text, onThemeSelected: onThemeSelected);
+
+    return _showSpread
+        ? SpreadRecipeDesign(
+            recipe: recipe, text: text, onThemeSelected: onThemeSelected)
+        : CookbookRecipeDesign(
+            recipe: recipe, text: text, onThemeSelected: onThemeSelected);
   }
 }
