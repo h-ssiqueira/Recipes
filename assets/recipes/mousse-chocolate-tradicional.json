@@ -5,7 +5,7 @@
   "servings": 6,
   "estimatedMinutes": 150,
   "difficulty": "medium",
-  "image": null,
+  "image": "assets/recipes/mousse-chocolate-tradicional.png",
   "translations": {
     "en": {
       "name": "Chocolate Mousse (traditional)",
