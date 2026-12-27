@@ -8,6 +8,7 @@ import 'package:recipes/designs/cookbook_recipe_design.dart';
 import 'package:recipes/designs/spread_recipe_design.dart';
 import 'package:recipes/l10n/app_strings.dart';
 import 'package:recipes/main.dart';
+import 'package:recipes/models/design_mode.dart';
 import 'package:recipes/pages/recipe_page.dart';
 
 /// Reads the bundled assets straight from the project folder.
@@ -70,6 +71,53 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('changes the language from the top bar of a recipe page', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const RecipesApp(loadAsset: _readProjectFile));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Baked Eggs'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.language).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(AppStrings.en.languagePortuguese));
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.pt.ingredients.toUpperCase()), findsOneWidget);
+  });
+
+  testWidgets('changes the design from the top bar of a recipe page', (
+    tester,
+  ) async {
+    const repository = RecipeRepository(loadString: _readProjectFile);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        home: RecipePage(
+          id: 'ovos-assados',
+          recipes: repository.loadAll(),
+          design: DesignMode.cookbook,
+          onLanguageSelected: (_) {},
+          onThemeSelected: (_) {},
+          onDesignSelected: (_) {},
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(CookbookRecipeDesign), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.design_services_rounded));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(AppStrings.en.designSpread));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(SpreadRecipeDesign), findsOneWidget);
+    expect(find.byType(CookbookRecipeDesign), findsNothing);
+  });
+
   testWidgets('chooses the cookbook or the spread layout at random', (
     tester,
   ) async {
@@ -83,9 +131,10 @@ void main() {
           home: RecipePage(
             id: 'ovos-assados',
             recipes: repository.loadAll(),
+            design: DesignMode.random,
             onLanguageSelected: (_) {},
             onThemeSelected: (_) {},
-            onDesignSelected: DesignMode.random,
+            onDesignSelected: (_) {},
             random: Random(seed),
           ),
         ),
@@ -109,9 +158,10 @@ void main() {
         home: RecipePage(
           id: 'ovos-assados',
           recipes: repository.loadAll(),
+          design: DesignMode.cookbook,
           onLanguageSelected: (_) {},
           onThemeSelected: (_) {},
-          onDesignSelected: DesignMode.cookbook,
+          onDesignSelected: (_) {},
         ),
       ),
     );
@@ -125,9 +175,10 @@ void main() {
           key: const ValueKey(DesignMode.spread),
           id: 'ovos-assados',
           recipes: repository.loadAll(),
+          design: DesignMode.spread,
           onLanguageSelected: (_) {},
           onThemeSelected: (_) {},
-          onDesignSelected: DesignMode.spread,
+          onDesignSelected: (_) {},
         ),
       ),
     );
