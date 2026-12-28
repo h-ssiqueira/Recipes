@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_strings.dart';
+import '../models/design_mode.dart';
 import '../models/recipe.dart';
 import '../widgets/recipe_meta_row.dart';
 import '../widgets/recipe_picture.dart';
+import '../widgets/top_bar_actions.dart';
 
 /// Two facing pages, like an open cookbook: the picture, title, and
 /// ingredients on the left, the numbered steps on a dark page on the right.
@@ -13,12 +15,16 @@ class SpreadRecipeDesign extends StatelessWidget {
     super.key,
     required this.recipe,
     required this.text,
+    required this.onLanguageSelected,
     required this.onThemeSelected,
+    required this.onDesignSelected,
   });
 
   final Recipe recipe;
   final RecipeText text;
+  final ValueChanged<Locale> onLanguageSelected;
   final ValueChanged<ThemeMode> onThemeSelected;
+  final ValueChanged<DesignMode> onDesignSelected;
 
   static const _gold = Color(0xFFE0B152);
   static const _rightInk = Color(0xFFF3EBDD);
@@ -28,7 +34,6 @@ class SpreadRecipeDesign extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppStrings.of(context);
     final palette = _Palette.of(context);
-    final dark = Theme.of(context).brightness == Brightness.dark;
 
     final left = _pageBox(
       color: palette.leftPage,
@@ -47,12 +52,10 @@ class SpreadRecipeDesign extends StatelessWidget {
         elevation: 0,
         title: Text(strings.categoryLabel(recipe.category)),
         actions: [
-          IconButton(
-            tooltip: strings.themeTooltip,
-            icon: Icon(dark ? Icons.light_mode : Icons.dark_mode),
-            onPressed: () {
-              onThemeSelected(dark ? ThemeMode.light : ThemeMode.dark);
-            },
+          TopBarActions(
+            onThemeSelected: onThemeSelected,
+            onDesignSelected: onDesignSelected,
+            onLanguageSelected: onLanguageSelected,
           ),
         ],
       ),
