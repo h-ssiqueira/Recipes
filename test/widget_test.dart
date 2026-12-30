@@ -26,6 +26,52 @@ void main() {
     expect(find.text('Spoon Cake (Bolo de Colher)'), findsOneWidget);
   });
 
+  testWidgets('filters the recipes as you type', (tester) async {
+    await tester.pumpWidget(const RecipesApp(loadAsset: _readProjectFile));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'brownie');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Apple Brownie'), findsOneWidget);
+    expect(find.text('Baked Eggs'), findsNothing);
+  });
+
+  testWidgets('finds ingredients in both languages, without accents', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const RecipesApp(loadAsset: _readProjectFile));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'mucarela');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Baked Eggs'), findsOneWidget);
+    expect(find.text('Spoon Cake (Bolo de Colher)'), findsNothing);
+  });
+
+  testWidgets('shows a message when no recipe matches', (tester) async {
+    await tester.pumpWidget(const RecipesApp(loadAsset: _readProjectFile));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'zzzz');
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.en.noResults), findsOneWidget);
+  });
+
+  testWidgets('switches between the list and the cards view', (tester) async {
+    await tester.pumpWidget(const RecipesApp(loadAsset: _readProjectFile));
+    await tester.pumpAndSettle();
+    expect(find.byType(SliverList), findsWidgets);
+    expect(find.byType(SliverGrid), findsNothing);
+
+    await tester.tap(find.text(AppStrings.en.viewCards));
+    await tester.pumpAndSettle();
+    expect(find.byType(SliverGrid), findsWidgets);
+    expect(find.byType(SliverList), findsNothing);
+  });
+
   testWidgets('switches the list to Portuguese', (tester) async {
     await tester.pumpWidget(const RecipesApp(loadAsset: _readProjectFile));
     await tester.pumpAndSettle();
