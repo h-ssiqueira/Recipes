@@ -11,6 +11,8 @@ import 'package:recipes/main.dart';
 import 'package:recipes/models/design_mode.dart';
 import 'package:recipes/pages/recipe_page.dart';
 
+import 'screen_helpers.dart';
+
 /// Reads the bundled assets straight from the project folder.
 Future<String> _readProjectFile(String key) async {
   return File(key).readAsStringSync();
@@ -18,6 +20,7 @@ Future<String> _readProjectFile(String key) async {
 
 void main() {
   testWidgets('lists the recipes in English by default', (tester) async {
+    useTallScreen(tester);
     await tester.pumpWidget(const RecipesApp(loadAsset: _readProjectFile));
     await tester.pumpAndSettle();
 
