@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:recipes/l10n/app_strings.dart';
 import 'package:recipes/main.dart';
 
+import 'screen_helpers.dart';
+
 /// Three small recipes, so the search and the views are tested with known
 /// names and ingredients, not with the real recipe files.
 final Map<String, String> _files = {
@@ -88,6 +90,7 @@ Future<void> _pumpHome(
   WidgetTester tester, {
   Future<String> Function(String key) loader = _loadFixture,
 }) async {
+  useTallScreen(tester);
   await tester.pumpWidget(RecipesApp(loadAsset: loader));
   await tester.pumpAndSettle();
 }
