@@ -17,6 +17,10 @@ class AppStrings {
     required this.designCookbook,
     required this.designRandom,
     required this.designSpread,
+    required this.searchHint,
+    required this.noResults,
+    required this.viewList,
+    required this.viewCards,
     required this.savory,
     required this.sweet,
     required this.ingredients,
@@ -41,6 +45,10 @@ class AppStrings {
   final String designCookbook;
   final String designRandom;
   final String designSpread;
+  final String searchHint;
+  final String noResults;
+  final String viewList;
+  final String viewCards;
   final String savory;
   final String sweet;
   final String ingredients;
@@ -65,6 +73,10 @@ class AppStrings {
     designCookbook: 'cookbook',
     designRandom: 'random',
     designSpread: 'spread',
+    searchHint: 'Search by name or ingredient',
+    noResults: 'No recipes match your search',
+    viewList: 'List',
+    viewCards: 'Cards',
     savory: 'Savory',
     sweet: 'Sweet',
     ingredients: 'Ingredients',
@@ -90,6 +102,10 @@ class AppStrings {
     designCookbook: 'Livro de receitas',
     designRandom: 'Aleatório',
     designSpread: 'Página dupla',
+    searchHint: 'Buscar por nome ou ingrediente',
+    noResults: 'Nenhuma receita encontrada',
+    viewList: 'Lista',
+    viewCards: 'Cartões',
     savory: 'Salgadas',
     sweet: 'Doces',
     ingredients: 'Ingredientes',
@@ -123,7 +139,7 @@ class AppStrings {
     return switch (difficulty) {
       RecipeDifficulty.easy => difficultyEasy,
       RecipeDifficulty.medium => difficultyMedium,
-      RecipeDifficulty.hard => difficultyHard
+      RecipeDifficulty.hard => difficultyHard,
     };
   }
 }

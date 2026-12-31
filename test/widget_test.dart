@@ -11,6 +11,8 @@ import 'package:recipes/main.dart';
 import 'package:recipes/models/design_mode.dart';
 import 'package:recipes/pages/recipe_page.dart';
 
+import 'screen_helpers.dart';
+
 /// Reads the bundled assets straight from the project folder.
 Future<String> _readProjectFile(String key) async {
   return File(key).readAsStringSync();
@@ -18,6 +20,7 @@ Future<String> _readProjectFile(String key) async {
 
 void main() {
   testWidgets('lists the recipes in English by default', (tester) async {
+    useTallScreen(tester);
     await tester.pumpWidget(const RecipesApp(loadAsset: _readProjectFile));
     await tester.pumpAndSettle();
 
@@ -53,6 +56,21 @@ void main() {
     expect(find.text(AppStrings.en.noSteps), findsOneWidget);
     expect(find.text('2 servings'), findsOneWidget);
     expect(find.text(AppStrings.en.difficultyEasy), findsOneWidget);
+  });
+
+  testWidgets('shows a message for a recipe that does not exist', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const RecipesApp(loadAsset: _readProjectFile));
+    await tester.pumpAndSettle();
+
+    final navigator = tester.state<NavigatorState>(
+      find.byType(Navigator).first,
+    );
+    navigator.pushNamed('/recipes/nao-existe');
+    await tester.pumpAndSettle();
+
+    expect(find.text(AppStrings.en.recipeNotFound), findsOneWidget);
   });
 
   testWidgets('draws a recipe in dark mode without errors', (tester) async {

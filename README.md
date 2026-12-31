@@ -17,6 +17,12 @@ Each recipe shows its servings, estimated time, difficulty, ingredients, and ste
 ## Live site
 https://h-ssiqueira.github.io/Recipes/
 
+## Home page
+The home page lists the recipes, grouped into savory and sweet.
+
+* **Search:** type a name or an ingredient, in English or Portuguese. Accents are ignored, so "pao" finds "Pão".
+* **Views:** show the recipes as a list, or as cards with a picture and the main facts. Use the two buttons above the recipes to switch.
+
 ## Languages
 The site is available in English and Portuguese (Brazil). Use the language icon in the top bar, on the home page or on a recipe, to switch. The site starts in your browser's language when it is supported, and in English otherwise.
 

@@ -17,6 +17,12 @@ Cada receita mostra as porções, o tempo estimado, a dificuldade, os ingredient
 ## Site no ar
 https://h-ssiqueira.github.io/Recipes/
 
+## Tela inicial
+A tela inicial lista as receitas, agrupadas em salgadas e doces.
+
+* **Busca:** digite um nome ou um ingrediente, em inglês ou em português. Os acentos são ignorados, então "pao" encontra "Pão".
+* **Visualização:** mostre as receitas em lista, ou em cartões com foto e as principais informações. Use os dois botões acima das receitas para trocar.
+
 ## Idiomas
 O site está disponível em inglês e em português (Brasil). Use o ícone de idioma na barra superior, na tela inicial ou em uma receita, para trocar. O site abre no idioma do seu navegador, quando ele é suportado, e em inglês nos demais casos.
 
